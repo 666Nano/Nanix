@@ -1,0 +1,20 @@
+NANIX - Licencia de uso gratuito
+
+Copyright (c) 2026 Nanix (github.com/666Nano). Todos los derechos reservados salvo lo indicado aquí.
+
+Se permite, sin coste:
+1. Usar Nanix en cualquier ordenador, para uso personal o en tu empresa.
+2. Descargar, copiar y compartir Nanix SIN modificar, citando su origen.
+3. Leer el código fuente para aprender o revisar su seguridad.
+
+No se permite sin permiso previo y por escrito del autor:
+1. Modificar Nanix ni publicar versiones modificadas o derivadas.
+2. Vender Nanix o cobrar por su distribución.
+3. Quitar el nombre del autor o presentar Nanix como obra propia.
+
+EL SOFTWARE SE ENTREGA "TAL CUAL", SIN GARANTÍA DE NINGÚN TIPO. EL AUTOR NO ES
+RESPONSABLE DE LOS DAÑOS O PÉRDIDAS QUE PUEDA CAUSAR SU USO. Haz una copia de
+seguridad de lo importante antes de cambiar la configuración de tu sistema.
+
+Nanix usa componentes de terceros con sus propias licencias: Python (PSF),
+pywebview (BSD-3-Clause) y psutil (BSD-3-Clause).

@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Nanix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Exo+2:ital,wght@1,800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{display:flex;background:radial-gradient(900px 520px at 100% 0%,#4A0C1C 0%,#0C0508 65%);font-family:'Space Grotesk','Segoe UI',sans-serif;color:#F2F2F5}
+#side{width:230px;flex:none;background:linear-gradient(180deg,#7A0A22 0%,#3A0714 35%,#14050A 70%,#050507 100%);border-right:1px solid #FF3355;padding:20px 14px;display:flex;flex-direction:column;position:relative;z-index:0;overflow:hidden}
+.brand{display:flex;align-items:center;gap:4px;padding:0 6px 8px}
+.brand img{width:60px;height:auto;display:block}
+.wm{font-family:'Exo 2','Space Grotesk',sans-serif;font-size:26px;font-weight:800;font-style:italic;letter-spacing:2px;color:#000;-webkit-text-fill-color:#000;background:none;-webkit-text-stroke:1.2px rgba(255,225,232,0.9);paint-order:stroke fill;filter:drop-shadow(0 0 5px rgba(255,255,255,0.25))}
+.grp{font-size:11px;letter-spacing:2px;color:#9A9AAE;padding:18px 14px 6px}
+.nav{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:10px;color:#C8C8D6;font-size:15px;cursor:pointer;user-select:none}
+.nav i{width:8px;height:8px;border-radius:2px;background:#7A2A3A;display:block}
+.nav:hover{background:rgba(255,51,85,0.10)}
+.nav.on{background:#4A0C1C;color:#F2F2F5;border:1px solid #FF3355}
+.nav.on i{background:#FF3355}
+#main{flex:1;padding:28px 32px;overflow:auto}
+.view{display:none;flex-direction:column;gap:20px;min-height:100%}
+.view.on{display:flex}
+.card{background:#150E16;border:1px solid #3A1622;border-radius:16px;padding:20px;box-shadow:0 0 24px rgba(255,51,85,0.10)}
+.lab{font-size:12px;letter-spacing:2px;color:#B8B8C8}
+.model{font-size:14px;font-weight:500;margin-top:6px;min-height:20px}
+.row{display:flex;justify-content:space-between;font-size:13px;color:#C8C8D6;padding:3px 0}
+.row span:last-child{color:#F2F2F5}
+.ringbox{position:relative;width:112px;height:112px;flex:none;filter:drop-shadow(0 0 6px rgba(255,51,85,0.6))}
+.ringtxt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:700}
+.btn{padding:10px 18px;border-radius:10px;border:1px solid #3A1622;font-size:13px;color:#F2F2F5}
+.b2{padding:7px 14px;border-radius:8px;border:1px solid #3A1622;font-size:12px;color:#F2F2F5;cursor:pointer;user-select:none;white-space:nowrap;flex:none}
+.b2:hover{background:rgba(255,51,85,0.12)}
+.b2.rojo{border-color:#FF3355}
+.b2.sol{background:#FF3355;border-color:#FF3355;color:#050507;font-weight:700}
+.b2.g{padding:10px 18px;font-size:13px}
+.fr{display:flex;align-items:center;gap:14px;padding:9px 0;border-top:1px solid #3A1622}
+.fr .tt{flex:1;font-size:14px;line-height:1.35;min-width:0}
+.fr .tt span{color:#B8B8C8;font-size:12px}
+.fr .fe{width:116px;white-space:nowrap;font-size:12px;color:#C8C8D6;flex:none}
+.tag{padding:4px 10px;border-radius:6px;font-size:11px;font-weight:700;letter-spacing:1px;width:78px;text-align:center;flex:none}
+.t3{color:#FF3355;background:#3A0A14}
+.t4{color:#C8C8D6;background:#241A22}
+.bar{height:6px;border-radius:3px;background:#3A1622;margin:8px 0 0}
+.bar b{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,#E0123A,#FF3355)}
+.t1{color:#34E07F;background:#0C2A18}
+.t2{color:#FFB020;background:#33240A}
+.tag.sin{background:transparent}
+.fr .pt{width:10px;height:10px;border-radius:5px;flex:none}
+.act{padding:7px 14px;border-radius:8px;border:1px solid #FF3355;font-size:12px;color:#F2F2F5;width:78px;text-align:center;cursor:pointer;user-select:none;flex:none}
+.act:hover{background:rgba(255,51,85,0.12)}
+.fr .tag.w{width:112px}
+.cab{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:2px;color:#9A9AAE;padding:0 0 8px}
+.dw{width:112px;flex:none;font-size:13px}
+.cab .dw,.cab .dwf{font-size:11px;color:#9A9AAE}
+.dwf{width:112px;flex:none;font-size:13px;color:#C8C8D6}
+.dwe{width:90px;flex:none}
+.dwb{width:132px;flex:none}
+.stat{font-size:34px;font-weight:700;line-height:1.1;margin-top:6px}
+.sw{width:40px;height:22px;border-radius:11px;background:#3A1622;position:relative;flex:none;cursor:pointer}
+.sw b{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:8px;background:#B8B8C8;transition:left .15s}
+.sw.on{background:#FF3355;box-shadow:0 0 10px rgba(255,51,85,0.6)}
+.sw.on b{left:21px;background:#FFFFFF}
+.sz{width:78px;text-align:right;font-size:15px;font-weight:700;flex:none}
+.disco{border:1px solid #3A1622;background:#150E16;border-radius:10px;padding:10px 16px;font-size:14px;display:flex;align-items:center;cursor:pointer;user-select:none}
+.disco.on{border-color:#FF3355;background:#4A0C1C;box-shadow:0 0 12px rgba(255,51,85,0.35)}
+.disco span{color:#B8B8C8;margin-left:10px;font-size:12px}
+.seg{height:100%;border-radius:4px;box-shadow:0 0 12px rgba(255,51,85,0.55)}
+.seg.no{background:#3A1622;border:1px dashed #7A2A3A;box-shadow:none}
+.fl{padding:6px 14px;border-radius:8px;font-size:12px;border:1px solid #3A1622;color:#C8C8D6;cursor:pointer;user-select:none}
+.fl.on{border-color:#FF3355;background:#4A0C1C;color:#F2F2F5}
+#gear.on{border-color:#FF3355!important;background:#4A0C1C!important;box-shadow:0 0 12px rgba(255,51,85,0.55)}
+#dsc{margin-left:auto;flex:none;display:block;box-sizing:border-box;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:filter .15s,box-shadow .15s}
+#dsc:hover{filter:brightness(1.15)}
+#dsc.on{border-color:#FF3355;box-shadow:0 0 12px rgba(255,51,85,.55)}
+#gear:hover{border-color:#FF3355!important}
+body.sw-off #side>svg{display:none}
+body.sb-off .card,body.sb-off .sw.on,body.sb-off .b2.sol{box-shadow:none!important}
+body.sb-off #side>svg,body.sb-off #gear.on,body.sb-off #dsc.on{filter:none!important;box-shadow:none!important}
+.sw.pend{outline:2px solid #FFB020;outline-offset:2px}
+.rec{font-size:10px;letter-spacing:1px;padding:2px 6px;border-radius:5px;background:#33240A;color:#FFB020;margin-left:8px;font-weight:700;vertical-align:middle}
+.tag.pw{width:84px}
+.gc{background:#150E16;border:1px solid #3A1622;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 24px rgba(255,51,85,0.08)}
+.gc.rc{border-color:#8A1A36}
+.gh{display:flex;align-items:center;gap:12px}
+.ic{width:36px;height:36px;border-radius:10px;background:#2A0E18;border:1px solid #4A1424;display:flex;align-items:center;justify-content:center;flex:none}
+.gt{font-size:15px;font-weight:700;line-height:1.25;flex:1}
+.gd{font-size:12.5px;color:#B8B8C8;line-height:1.5;flex:1}
+.gr{font-size:11.5px;color:#FF8FA3}
+.gf{display:flex;align-items:center;gap:8px}
+.rp{font-size:10px;letter-spacing:1px;color:#FF5C78;border:1px solid #FF3355;border-radius:5px;padding:2px 6px;white-space:nowrap}
+.tag.gw{width:auto;padding:4px 8px}
+.cb{width:22px;height:22px;border-radius:6px;border:1.5px solid #6A2A3A;background:#1a0f14;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.cb.on{background:#FF3355;border-color:#FF3355;box-shadow:0 0 10px rgba(255,51,85,0.5)}
+.cb svg{display:none}.cb.on svg{display:block}
+.fr .pw{width:84px;flex:none;text-align:center}
+.lg{display:inline-flex;border:1px solid #7A2A3A;border-radius:10px;overflow:hidden;flex:none;margin-left:auto}.lg b{padding:8px 14px;font-size:13px;font-weight:600;color:#B8B8C8;cursor:pointer}.lg b.on{background:#FF3355;color:#fff}
+#bienv .lg{margin:0 0 14px}
+#bienv{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(5,2,4,.88);backdrop-filter:blur(6px)}
+#bienv.on{display:flex}
+#bienv .bx{width:460px;max-width:90vw;text-align:center;padding:34px 30px;border-radius:20px;background:linear-gradient(180deg,#1a0a10,#0c0508);border:1px solid rgba(255,51,85,.45);box-shadow:0 0 60px rgba(255,51,85,.25)}
+#bienv img{width:96px;filter:drop-shadow(0 0 18px rgba(255,51,85,.6))}
+#bienv h2{margin:12px 0 8px;font-size:24px}
+#bienv p{color:#C8C8D6;font-size:14px;line-height:1.5;margin:0 0 20px}
+#bienv .bg{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#FF3355,#FF5C78);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+#bienv .bs{margin-top:12px;background:none;border:0;color:#8A8A9C;font-size:13px;cursor:pointer;text-decoration:underline}
+</style></head><body>
+<div id="bienv"><div class="bx"><div class="lg" data-notr><b data-lang="es">Español</b><b data-lang="en">English</b></div><br><img src="mascota.png" alt=""><h2>¡Bienvenido a Nanix!</h2><p>Nanix es gratis y lo hacemos entre todos. En nuestro Discord damos soporte, recogemos sugerencias y avisamos de las novedades. Será un momento.</p><button class="bg" id="bvDiscord">Unirme al Discord</button><button class="bs" id="bvNo">Ahora no</button><div style="font-size:12px;color:#6E6E80;margin-top:14px">Podrás unirte más tarde con el icono de Discord, abajo a la izquierda.</div></div></div>
+<div id="side"><svg width="110" height="110" viewBox="0 0 230 230" style="position:absolute;top:0;right:0;z-index:-1;pointer-events:none;opacity:0.55;filter:drop-shadow(0 0 2px rgba(255,51,85,0.5))"><path d="M230 0L230 215M230 0L164 204M230 0L104 174M230 0L56 126M230 0L26 66M230 0L15 0M230 45Q224 37 216 43M216 43Q213 34 204 36M204 36Q203 27 194 26M194 26Q196 17 187 14M187 14Q193 6 185 0M230 80Q219 66 205 76M205 76Q199 60 183 65M183 65Q182 48 165 47M165 47Q170 31 154 25M154 25Q164 11 150 0M230 118Q214 98 194 112M194 112Q185 88 161 95M161 95Q160 70 135 69M135 69Q142 45 118 36M118 36Q132 16 112 0M230 158Q209 131 181 150M181 150Q170 118 137 128M137 128Q136 94 102 93M102 93Q112 60 80 49M80 49Q99 21 72 0M230 200Q204 166 168 190M168 190Q154 150 112 162M112 162Q111 119 68 118M68 118Q80 76 40 62M40 62Q64 26 30 0" fill="none" stroke="#FF5C78" stroke-opacity="0.45" stroke-width="1"/></svg><svg width="230" height="230" viewBox="0 0 230 230" style="position:absolute;bottom:0;left:0;transform:rotate(180deg);z-index:-1;pointer-events:none"><path d="M230 0L230 215M230 0L164 204M230 0L104 174M230 0L56 126M230 0L26 66M230 0L15 0M230 45Q224 37 216 43M216 43Q213 34 204 36M204 36Q203 27 194 26M194 26Q196 17 187 14M187 14Q193 6 185 0M230 80Q219 66 205 76M205 76Q199 60 183 65M183 65Q182 48 165 47M165 47Q170 31 154 25M154 25Q164 11 150 0M230 118Q214 98 194 112M194 112Q185 88 161 95M161 95Q160 70 135 69M135 69Q142 45 118 36M118 36Q132 16 112 0M230 158Q209 131 181 150M181 150Q170 118 137 128M137 128Q136 94 102 93M102 93Q112 60 80 49M80 49Q99 21 72 0M230 200Q204 166 168 190M168 190Q154 150 112 162M112 162Q111 119 68 118M68 118Q80 76 40 62M40 62Q64 26 30 0" fill="none" stroke="#FF5C78" stroke-opacity="0.45" stroke-width="1"/></svg>
+<div class="brand"><svg class="mk" width="52" height="52" viewBox="0 0 120 120" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(255,51,85,0.65))"><defs><linearGradient id="rbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5C78"/><stop offset="0.55" stop-color="#E0123A"/><stop offset="1" stop-color="#5A0716"/></linearGradient><linearGradient id="rbn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFD3DA"/></linearGradient></defs><rect x="26" y="26" width="68" height="68" rx="16" transform="rotate(45 60 60)" fill="url(#rbg)"/><path d="M45 79L45 41L75 79L75 41" fill="none" stroke="url(#rbn)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">NANIX</span></div>
+<div class="grp">GENERAL</div>
+<div class="nav on" data-view="inicio" data-title="Inicio"><i></i>Inicio</div><div class="nav" data-view="diagnostico" data-title="Diagnóstico"><i></i>Diagnóstico</div><div class="nav" data-view="limpieza" data-title="Limpieza"><i></i>Limpieza</div><div class="nav" data-view="programas" data-title="Programas de inicio"><i></i>Programas de inicio</div><div class="nav" data-view="drivers" data-title="Drivers"><i></i>Drivers</div><div class="nav" data-view="restauracion" data-title="Restauración"><i></i>Restauración</div><div class="grp">AJUSTES</div><div class="nav" data-view="rendimiento" data-title="Rendimiento"><i></i>Rendimiento</div><div class="nav" data-view="privacidad" data-title="Privacidad"><i></i>Privacidad</div><div class="nav" data-view="debloat" data-title="Debloat"><i></i>Debloat</div><div class="nav" data-view="red" data-title="Red"><i></i>Red</div>
+<div style="margin-top:auto;display:flex;align-items:center;gap:12px;padding:0 6px"><div id="gear" title="Ajustes de Nanix" style="cursor:pointer;width:38px;height:38px;border-radius:10px;border:1px solid #7A2A3A;background:#2A0E18;display:flex;align-items:center;justify-content:center;flex:none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></div><div style="font-size:12px;color:#B8B8C8;line-height:1.6"><span id="winver">Windows</span><br>Nanix v0.1</div><img id="dsc" src="discord.png" title="Discord de Nanix" alt="Discord" width="38" height="38"></div>
+</div>
+<div id="main">
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E0123A"/><stop offset="1" stop-color="#FF3355"/></linearGradient></defs></svg>
+<div class="view on" id="v-inicio">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;align-items:center;gap:16px"><img src="mascota.png" width="84" height="84" alt="" style="flex:none;object-fit:contain"><div><div style="font-size:28px;font-weight:700">Panel del sistema</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Datos reales de tu PC, actualizados cada segundo.</div></div></div>
+<div class="card" id="rpCard" style="padding:12px 16px;display:flex;align-items:center;gap:14px;border-color:#5A4A55;max-width:520px"><div id="rpDot" style="width:10px;height:10px;border-radius:5px;background:#9A9AAE;flex:none"></div><div style="font-size:13px;line-height:1.4;flex:1"><b id="rpTitulo">Punto de restauración</b><br><span id="rpSub" style="color:#B8B8C8">Comprobando…</span></div><div class="btn" id="rpBtn" style="display:none;cursor:pointer;border-color:#FF3355;user-select:none;white-space:nowrap">Crear ahora</div></div></div>
+<div style="display:flex;gap:20px"><div class="card" style="flex:1"><div class="lab">CPU</div><div class="model" id="cpuModel">—</div><div style="display:flex;align-items:center;gap:18px;margin-top:14px"><div class="ringbox"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="#3A1622" stroke-width="9"/><circle id="cpuRing" cx="56" cy="56" r="46" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 289.03" transform="rotate(-90 56 56)"/></svg><div class="ringtxt" id="cpuPct">—</div></div><div style="flex:1"><div class="row"><span>Frecuencia</span><span id="cpuGhz">—</span></div><div class="row"><span>Núcleos</span><span id="cpuCores">—</span></div><div class="row"><span>Temp.</span><span id="cpuTemp">—</span></div></div></div></div><div class="card" style="flex:1"><div class="lab">GPU</div><div class="model" id="gpuModel">—</div><div style="display:flex;align-items:center;gap:18px;margin-top:14px"><div class="ringbox"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="#3A1622" stroke-width="9"/><circle id="gpuRing" cx="56" cy="56" r="46" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 289.03" transform="rotate(-90 56 56)"/></svg><div class="ringtxt" id="gpuPct">—</div></div><div style="flex:1"><div class="row"><span>Uso de VRAM</span><span id="gpuVram">—</span></div><div class="row"><span>Temp.</span><span id="gpuTemp">—</span></div><div class="row"><span>Estado</span><span id="gpuEstado">—</span></div></div></div></div><div class="card" style="flex:1"><div class="lab">RAM</div><div class="model" id="ramModel">—</div><div style="display:flex;align-items:center;gap:18px;margin-top:14px"><div class="ringbox"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="#3A1622" stroke-width="9"/><circle id="ramRing" cx="56" cy="56" r="46" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 289.03" transform="rotate(-90 56 56)"/></svg><div class="ringtxt" id="ramPct">—</div></div><div style="flex:1"><div class="row"><span>En uso</span><span id="ramUsada">—</span></div><div class="row"><span>Libre</span><span id="ramLibre">—</span></div><div class="row"><span>Velocidad</span><span id="ramMhz">—</span></div></div></div></div></div>
+<div style="display:flex;gap:20px;flex:1;min-height:300px">
+<div class="card" style="flex:1.7;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:18px;font-weight:700">Monitor de rendimiento</div><div style="font-size:12px;color:#B8B8C8">Último minuto · temperatura: próximamente</div></div>
+<div style="display:flex;gap:18px;font-size:13px;margin:12px 0 8px"><span style="color:#FF3355">● CPU <b style="color:#F2F2F5" id="lgCpu">—</b></span><span style="color:#FF9FB2">● RAM <b style="color:#F2F2F5" id="lgRam">—</b></span></div>
+<div style="flex:1;display:flex;gap:10px;min-height:150px"><div style="display:flex;flex-direction:column;justify-content:space-between;font-size:11px;color:#B8B8C8;width:38px;text-align:right"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div>
+<svg viewBox="0 0 600 170" preserveAspectRatio="none" style="flex:1;min-width:0;height:100%"><line x1="0" y1="0" x2="600" y2="0" stroke="#3A1622" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="42.5" x2="600" y2="42.5" stroke="#3A1622" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="85" x2="600" y2="85" stroke="#3A1622" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="127.5" x2="600" y2="127.5" stroke="#3A1622" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" y1="170" x2="600" y2="170" stroke="#3A1622" stroke-width="1" vector-effect="non-scaling-stroke"/><path id="pRam" d="" fill="none" stroke="#FF9FB2" stroke-width="2" vector-effect="non-scaling-stroke"/><path id="pCpu" d="" fill="none" stroke="#FF3355" stroke-width="2.5" vector-effect="non-scaling-stroke" style="filter:drop-shadow(0 0 5px rgba(255,51,85,0.7))"/></svg></div>
+<div style="display:flex;justify-content:space-between;font-size:11px;color:#B8B8C8;margin:8px 0 0 48px"><span>1 min</span><span>45 s</span><span>30 s</span><span>15 s</span><span>ahora</span></div>
+</div>
+<div class="card" style="flex:1;display:flex;flex-direction:column">
+<div style="font-size:18px;font-weight:700">Almacenamiento</div><div class="lab" style="margin-top:6px" id="dskName">DISCO LOCAL</div>
+<div style="display:flex;justify-content:center;margin:18px 0 14px"><div class="ringbox"><svg width="112" height="112" viewBox="0 0 112 112"><circle cx="56" cy="56" r="46" fill="none" stroke="#3A1622" stroke-width="9"/><circle id="dskRing" cx="56" cy="56" r="46" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 289.03" transform="rotate(-90 56 56)"/></svg><div class="ringtxt" id="dskPct">—</div></div></div>
+<div class="row"><span>Usado</span><span id="dskUsado">—</span></div><div class="row"><span>Libre</span><span id="dskLibre">—</span></div><div class="row"><span>Total</span><span id="dskTotal">—</span></div>
+</div></div></div>
+<div class="view" id="v-diagnostico">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Diagnóstico</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Analiza tu PC y te dice qué se puede mejorar. Solo mira, no cambia nada.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="dgExportar">Exportar informe</div><div class="b2 g sol" id="dgAnalizar">Analizar de nuevo</div></div></div>
+<div id="dgMsg" style="display:none;font-size:13px;line-height:1.4;padding:0 4px"></div>
+<div style="display:flex;gap:20px">
+<div class="card" style="flex:1.2;display:flex;align-items:center;gap:26px"><svg width="150" height="150" viewBox="0 0 150 150" style="flex:none;filter:drop-shadow(0 0 6px rgba(255,51,85,0.6))"><circle cx="75" cy="75" r="60" fill="none" stroke="#3A1622" stroke-width="11"/><circle id="dgRing" cx="75" cy="75" r="60" fill="none" stroke="url(#rg)" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 377" transform="rotate(-90 75 75)"/><text id="dgNota" x="75" y="84" text-anchor="middle" font-size="42" font-weight="700" fill="#F2F2F5">—</text><text x="75" y="106" text-anchor="middle" font-size="12" fill="#B8B8C8">DE 100</text></svg><div><div class="lab">ESTADO GENERAL</div><div style="font-size:30px;font-weight:700;margin-top:6px" id="dgEtq">Analizando…</div><div style="font-size:13px;color:#B8B8C8;margin-top:8px;line-height:1.5" id="dgRes">Puede tardar unos segundos.<br>&nbsp;<br>&nbsp;</div></div></div>
+<div class="card" style="flex:1"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Información del sistema</div><div class="row"><span>Sistema</span><span id="dgSis">—</span></div><div class="row"><span>Procesador</span><span id="dgCpu">—</span></div><div class="row"><span>Gráfica</span><span id="dgGpu">—</span></div><div class="row"><span>Memoria</span><span id="dgRam">—</span></div><div class="row"><span>Disco C:</span><span id="dgDisco">—</span></div></div>
+</div>
+<div class="card" style="padding-bottom:12px"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Resultados del análisis</div><div id="dgLista"><div class="fr"><div class="tt" style="color:#C8C8D6">Analizando tu PC…<br><span>Mirando archivos temporales, programas de inicio, apps preinstaladas y más.</span></div></div></div>
+<div style="font-size:12px;color:#B8B8C8;padding-top:10px">La nota es orientativa. Antes de aplicar cualquier corrección, Nanix creará un punto de restauración automáticamente.</div></div>
+</div>
+<div class="view" id="v-programas">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Programas de inicio</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Elige qué se abre al encender el PC.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="pgActualizar">Actualizar lista</div><div class="b2 g sol" id="pgRecom">Desactivar recomendados (0)</div></div></div>
+<div class="card" id="pgPend" style="display:none;padding:14px 20px;align-items:center;gap:16px;border-color:#FF3355;position:sticky;top:0;z-index:20;background:#1a0a10;box-shadow:0 6px 24px rgba(0,0,0,.6)"><div style="flex:1;font-size:14px;line-height:1.4"><b id="pgPendN"></b><br><span style="color:#B8B8C8;font-size:12px">Antes de aplicarlos, Nanix crea un punto de restauración y comprueba que existe.</span></div><div class="b2 g" id="pgDescartar">Descartar</div><div class="b2 g sol" id="pgAplicar">Aplicar cambios</div></div>
+<div id="pgMsg" style="display:none;font-size:13px;line-height:1.4;padding:0 4px"></div>
+<div style="display:flex;gap:20px"><div class="card" style="flex:1;padding:16px 20px"><div class="lab">ACTIVOS AL ARRANCAR</div><div class="stat" id="pgAct">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px" id="pgDe">&nbsp;</div></div><div class="card" style="flex:1;padding:16px 20px"><div class="lab">PROGRAMAS PESADOS</div><div class="stat" id="pgPes">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px">activos y con más de 300 MB de RAM</div></div><div class="card" style="flex:1;padding:16px 20px"><div class="lab">RAM EN USO AHORA</div><div class="stat" id="pgRam">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px">por los programas activos abiertos</div></div></div>
+<div class="card" style="padding-bottom:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><div style="font-size:18px;font-weight:700">Programas</div><div style="display:flex;gap:8px" id="pgFiltros"><div class="fl on" data-f="todos">Todos</div><div class="fl" data-f="activos">Activos</div><div class="fl" data-f="desactivados">Desactivados</div><div class="fl" data-f="recomendados">Recomendados</div></div></div>
+<div class="cab"><div style="width:40px;flex:none"></div><div style="flex:1">PROGRAMA</div><div class="pw" style="font-size:11px;letter-spacing:2px;color:#9A9AAE">IMPACTO</div><div style="width:130px;flex:none">ORIGEN</div><div style="width:90px;text-align:right;flex:none">RAM</div></div>
+<div id="pgLista"><div class="fr"><div class="tt" style="color:#C8C8D6">Leyendo los programas de inicio…<br><span>Puede tardar unos segundos.</span></div></div></div>
+<div style="font-size:12px;color:#B8B8C8;padding-top:10px;line-height:1.5">Desactivar un programa no lo desinstala: solo evita que se abra solo. El impacto es una estimación según la RAM que usa ahora mismo; «—» significa que no está abierto. Lo que protege tu PC no se puede desactivar desde aquí.</div></div>
+</div>
+<div class="view" id="v-rendimiento">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Rendimiento</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Ajustes para que Windows rinda más. Todos se pueden revertir desde Restauración.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="rdActualizar">Actualizar</div></div></div>
+<div class="card" id="rdPend" style="display:none;padding:14px 20px;align-items:center;gap:16px;border-color:#FF3355;position:sticky;top:0;z-index:20;background:#1a0a10;box-shadow:0 6px 24px rgba(0,0,0,.6)"><div style="flex:1;font-size:14px;line-height:1.4"><b id="rdPendN"></b><br><span style="color:#B8B8C8;font-size:12px">Antes de aplicarlos, Nanix crea un punto de restauración y comprueba que existe.</span></div><div class="b2 g" id="rdDescartar">Descartar</div><div class="b2 g sol" id="rdAplicar">Aplicar cambios</div></div>
+<div id="rdMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:20px;border-color:#8A1A36"><div style="flex:1"><div class="lab">PARA TU EQUIPO</div><div style="font-size:13px;color:#C8C8D6;margin-top:8px;line-height:1.5" id="rdInfo">Leyendo tu equipo…</div></div><div class="b2 g" id="rdMarcar" style="flex:none">Marcar recomendados</div></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap" id="rdFiltros"><div class="fl on" data-f="Todos">Todos</div><div class="fl" data-f="Energía">Energía</div><div class="fl" data-f="Gaming">Gaming</div><div class="fl" data-f="GPU">GPU</div><div class="fl" data-f="Sistema">Sistema</div><div class="fl" data-f="Visual">Visual</div><span style="margin-left:auto;font-size:12px;color:#B8B8C8" id="rdCuenta"></span></div>
+<div id="rdGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"><div class="gd" style="grid-column:1/4">Leyendo los ajustes de tu PC…</div></div>
+<div style="font-size:12px;color:#B8B8C8;line-height:1.6">Esta primera versión incluye los ajustes más seguros. Los del panel de control de NVIDIA y otros más avanzados llegarán más adelante. Los cambios de GPU necesitan reiniciar el PC.</div>
+</div>
+<div class="view" id="v-privacidad">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Privacidad</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Reduce los datos que Windows recopila y envía. Todos se pueden revertir desde Restauración.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="pvActualizar">Actualizar</div></div></div>
+<div class="card" id="pvPend" style="display:none;padding:14px 20px;align-items:center;gap:16px;border-color:#FF3355;position:sticky;top:0;z-index:20;background:#1a0a10;box-shadow:0 6px 24px rgba(0,0,0,.6)"><div style="flex:1;font-size:14px;line-height:1.4"><b id="pvPendN"></b><br><span style="color:#B8B8C8;font-size:12px">Antes de aplicarlos, Nanix crea un punto de restauración y comprueba que existe.</span></div><div class="b2 g" id="pvDescartar">Descartar</div><div class="b2 g sol" id="pvAplicar">Aplicar cambios</div></div>
+<div id="pvMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:20px;border-color:#8A1A36"><div style="flex:1"><div class="lab">TU PRIVACIDAD</div><div style="font-size:13px;color:#C8C8D6;margin-top:8px;line-height:1.5" id="pvInfo">Leyendo tu equipo…</div></div><div class="b2 g" id="pvMarcar" style="flex:none">Marcar recomendados</div></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap" id="pvFiltros"><div class="fl on" data-f="Todos">Todos</div><div class="fl" data-f="Telemetría">Telemetría</div><div class="fl" data-f="Anuncios">Anuncios</div><div class="fl" data-f="Búsqueda">Búsqueda</div><div class="fl" data-f="Historial">Historial</div><div class="fl" data-f="Servicios">Servicios</div><span style="margin-left:auto;font-size:12px;color:#B8B8C8" id="pvCuenta"></span></div>
+<div id="pvGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"><div class="gd" style="grid-column:1/4">Leyendo los ajustes de tu PC…</div></div>
+<div style="font-size:12px;color:#B8B8C8;line-height:1.6">Nanix no puede apagar la telemetría del todo: en Windows Home y Pro siempre se envía un mínimo. Los ajustes «Estricto» quitan funciones o dificultan diagnosticar fallos, por eso no se marcan solos.</div>
+</div>
+<div class="view" id="v-debloat">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Debloat</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Quita las apps preinstaladas que no usas. Solo aparecen las que están instaladas en tu PC.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="dbActualizar">Actualizar lista</div><div class="b2 g sol" id="dbDes1">Desinstalar seleccionadas (0)</div></div></div>
+<div id="dbMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:20px;border-color:#8A1A36"><div style="flex:1"><div class="lab">SELECCIÓN</div><div style="font-size:13px;color:#C8C8D6;margin-top:8px;line-height:1.5" id="dbInfo">Leyendo las apps de tu PC…</div></div><div class="b2 g" id="dbMarcar" style="flex:none">Marcar recomendadas</div></div>
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap" id="dbFiltros"><div class="fl on" data-f="Todas">Todas</div><div class="fl" data-f="Microsoft">Microsoft</div><div class="fl" data-f="Terceros">Terceros</div><div class="fl" data-f="Juegos">Juegos</div><span style="margin-left:auto;font-size:12px;color:#B8B8C8" id="dbCuenta"></span></div>
+<div id="dbGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"><div class="gd" style="grid-column:1/4">Leyendo las apps de tu PC… puede tardar unos segundos.</div></div>
+<div class="card" style="padding:14px 20px;display:flex;align-items:center;gap:20px;border-color:#8A1A36"><div style="flex:1"><div style="font-size:15px" id="dbResumen"><b>0 apps seleccionadas</b></div><div style="font-size:12px;color:#B8B8C8;margin-top:4px;line-height:1.5">Antes de desinstalar, Nanix crea un punto de restauración. Las apps se pueden volver a instalar desde la Microsoft Store, pero sus datos locales no siempre se recuperan. Nanix nunca quita Edge, OneDrive ni nada que Windows necesite.</div></div><div class="b2 g" id="dbNinguna" style="flex:none">Deseleccionar todo</div><div class="b2 g sol" id="dbDes2" style="flex:none">Desinstalar seleccionadas (0)</div></div>
+</div>
+<div class="view" id="v-red">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Red</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Mide tu conexión y ajusta Windows para que responda mejor. Todo se puede revertir desde Restauración.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="rnRenovar">Renovar IP y limpiar DNS</div><div class="b2 g" id="rnActualizar">Actualizar</div><div class="b2 g sol" id="rnMedir">Medir latencia</div></div></div>
+<div class="card" id="rnPend" style="display:none;padding:14px 20px;align-items:center;gap:16px;border-color:#FF3355;position:sticky;top:0;z-index:20;background:#1a0a10;box-shadow:0 6px 24px rgba(0,0,0,.6)"><div style="flex:1;font-size:14px;line-height:1.4"><b id="rnPendN"></b><br><span style="color:#B8B8C8;font-size:12px">Antes de aplicarlos, Nanix crea un punto de restauración, comprueba que existe y guarda tu configuración de red actual para poder volver atrás.</span></div><div class="b2 g" id="rnDescartar">Descartar</div><div class="b2 g sol" id="rnAplicar">Aplicar cambios</div></div>
+<div id="rnMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div style="display:flex;gap:14px;align-items:stretch"><div class="card" style="flex:0 0 430px;padding:0;position:relative;overflow:hidden;min-height:300px"><canvas id="gbCanvas" style="width:100%;height:100%;display:block;position:absolute;inset:0"></canvas><div style="position:absolute;left:16px;right:16px;bottom:10px;font-size:11px;color:#B8B8C8;line-height:1.4" id="gbPie">&nbsp;</div></div><div style="flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px"><div class="card" style="flex:1;padding:14px 18px"><div class="lab">PING</div><div class="stat" id="rnPing">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:2px">media a 1.1.1.1 (Cloudflare)</div></div><div class="card" style="flex:1;padding:14px 18px"><div class="lab">JITTER</div><div class="stat" id="rnJit">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:2px">variación del ping</div></div><div class="card" style="flex:1;padding:14px 18px"><div class="lab">PÉRDIDA DE PAQUETES</div><div class="stat" id="rnLoss">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:2px" id="rnMedSub">pulsa «Medir latencia»</div></div><div class="card" style="flex:1;padding:14px 18px"><div class="lab">CONEXIÓN</div><div class="stat" id="rnCon">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:2px" id="rnConSub">&nbsp;</div></div></div></div>
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:16px"><div style="flex:1"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap" id="rnDns"><span class="lab" style="margin-right:6px">SERVIDOR DNS</span></div><div style="font-size:12px;color:#B8B8C8;margin-top:8px;line-height:1.5" id="rnDnsTxt">Es el servidor al que tu PC pregunta para abrir webs. Siempre puedes volver a Automático.</div></div></div>
+<div class="card" style="padding:16px 20px;display:flex;align-items:center;gap:20px;border-color:#8A1A36"><div style="flex:1"><div class="lab">AJUSTES DE RED</div><div style="font-size:13px;color:#C8C8D6;margin-top:8px;line-height:1.5" id="rnInfo">Leyendo tu conexión…</div></div><div class="b2 g" id="rnMarcar" style="flex:none">Marcar recomendados</div></div>
+<div id="rnGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px"></div>
+<div style="font-size:12px;color:#B8B8C8;line-height:1.6">La medición hace 10 pings a 1.1.1.1 y no envía datos tuyos. Mide el camino hasta Cloudflare, no hasta el servidor de tu juego. He dejado fuera ajustes de dudoso efecto, como el algoritmo de Nagle, y los que pueden dar problemas, como desactivar IPv6.</div>
+</div>
+<div class="view" id="v-limpieza">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Limpieza</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Libera espacio eligiendo exactamente qué se borra.</div></div><div class="b2 g" id="lmEscanear">Escanear de nuevo</div></div>
+<div id="lmDiscosFila" style="display:none;align-items:center;gap:12px;flex-wrap:wrap"><span class="lab" style="margin-right:4px">DISCO</span><span id="lmDiscos" style="display:contents"></span></div>
+<div id="lmMsg" style="display:none;font-size:13px;line-height:1.4;padding:0 4px"></div>
+<div style="display:flex;gap:20px;flex:1;align-items:flex-start">
+<div class="card" style="width:330px;flex:none;display:flex;flex-direction:column">
+<div class="lab">SELECCIONADO PARA LIMPIAR</div>
+<div style="font-size:54px;font-weight:700;line-height:1;margin-top:12px" id="lmSel">—</div>
+<div style="font-size:13px;color:#B8B8C8;margin-top:8px" id="lmDe">Midiendo…</div>
+<div style="margin:22px 0 14px"><div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px"><b style="color:#FF5C78" id="lmPct">—</b><span style="color:#B8B8C8" id="lmTot"></span></div><div style="display:flex;gap:3px;height:22px" id="lmBarra"></div><div style="display:flex;gap:18px;font-size:12px;color:#B8B8C8;margin-top:10px"><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#FF3355;margin-right:6px"></span><span id="lmLegE">Elegido</span></span><span><span style="display:inline-block;width:10px;height:10px;border-radius:3px;border:1px dashed #7A2A3A;margin-right:6px;box-sizing:border-box"></span><span id="lmLegN">No elegido</span></span></div></div>
+<div class="row"><span>Libre ahora</span><span id="lmLibre">—</span></div><div class="row"><span>Después de limpiar</span><span id="lmDesp">—</span></div><div class="row"><span id="lmUsoTxt">Disco usado</span><span id="lmUso">—</span></div>
+<div style="margin-top:24px">
+<div class="b2 sol" id="lmLimpiar" style="text-align:center;font-size:15px;padding:14px">Limpiar ahora</div>
+<div style="font-size:12px;color:#B8B8C8;margin-top:12px;line-height:1.5">Antes de borrar, Nanix crea un punto de restauración y comprueba que existe. Si no puede, no borra nada. Los temporales y cachés se regeneran solos.</div>
+</div>
+</div>
+<div class="card" style="flex:1;padding-bottom:12px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-size:18px;font-weight:700">Qué se puede limpiar</div><div style="font-size:12px;color:#B8B8C8">Lo de riesgo alto viene desactivado</div></div><div id="lmLista"><div class="fr"><div class="tt" style="color:#C8C8D6">Midiendo tu disco…<br><span>Puede tardar unos segundos.</span></div></div></div></div>
+</div>
+</div>
+<div class="view" id="v-drivers">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Drivers</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Consulta qué versión tienes y ve a la web oficial para actualizarlos. Nanix no descarga ni instala nada.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="dvDetectar">Detectar de nuevo</div><div class="b2 g sol" id="dvPunto">Crear punto de restauración</div></div></div>
+<div id="dvMsg" style="display:none;font-size:13px;line-height:1.4;padding:0 4px"></div>
+<div style="display:flex;gap:20px"><div class="card" style="flex:1;padding:16px 20px"><div class="lab">DISPOSITIVOS DETECTADOS</div><div class="stat" id="dvTotal">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px">con driver instalado</div></div><div class="card" style="flex:1;padding:16px 20px"><div class="lab">DRIVERS ANTIGUOS</div><div class="stat" id="dvViejos" style="color:#FFB020">—</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px">con más de 12 meses</div></div><div class="card" style="flex:1;padding:16px 20px"><div class="lab">ÚLTIMA COMPROBACIÓN</div><div class="stat">Hoy</div><div style="font-size:12px;color:#B8B8C8;margin-top:4px" id="dvHora">—</div></div></div>
+<div class="card" style="padding-bottom:12px">
+<div style="font-size:18px;font-weight:700;margin-bottom:10px">Dispositivos</div>
+<div class="cab"><div style="flex:1">DISPOSITIVO</div><div class="dw">VERSIÓN</div><div class="dwf">FECHA</div><div class="dwe" style="text-align:center">ESTADO</div><div class="dwb"></div></div>
+<div id="dvLista"><div class="fr"><div class="tt" style="color:#C8C8D6">Detectando tus dispositivos…<br><span>Puede tardar unos segundos.</span></div></div></div>
+<div style="font-size:12px;color:#B8B8C8;padding-top:10px;line-height:1.5">El estado se calcula por la fecha del driver: «Revisar» no significa que haya una versión nueva, solo que tiene más de 12 meses. Conviene crear un punto de restauración antes de actualizar uno.</div>
+<div id="dvPlaca" style="display:none;align-items:center;gap:14px;border-top:1px solid #3A1622;margin-top:12px;padding-top:12px"><div style="flex:1;font-size:13px;line-height:1.4"><b>Tu placa base: <span id="dvPlacaTxt"></span></b><br><span style="color:#B8B8C8;font-size:12px">Chipset, audio, red y Wi-Fi suelen actualizarse desde la web de su fabricante.</span></div><div class="b2 rojo" id="dvPlacaBtn" style="display:none"></div></div>
+</div>
+</div>
+<div class="view" id="v-restauracion">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:20px"><div><div style="font-size:28px;font-weight:700">Restauración</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Vuelve atrás si algo sale mal. Nanix crea un punto antes de cada cambio.</div></div><div style="display:flex;gap:12px"><div class="b2 g" id="rsEspacio">Configurar espacio</div><div class="b2 g sol" id="rsCrear">Crear punto ahora</div></div></div>
+<div class="card" id="rsEstado" style="padding:16px 20px;display:flex;align-items:center;gap:20px;border-color:#5A4A55"><div id="rsDot" style="width:10px;height:10px;border-radius:5px;background:#9A9AAE;flex:none"></div><div style="font-size:14px;line-height:1.4"><b id="rsTit">Comprobando…</b><br><span id="rsSub" style="color:#B8B8C8;font-size:12px"></span></div><div id="rsEsp" style="flex:1;max-width:340px;margin-left:auto;display:none"><div style="display:flex;justify-content:space-between;font-size:12px;color:#C8C8D6"><span>Espacio usado</span><span id="rsEspTxt" style="color:#F2F2F5"></span></div><div class="bar" id="rsBarra"><b id="rsBarraB" style="width:0"></b></div></div><div class="b2 rojo" id="rsActivar" style="display:none;margin-left:auto">Activar protección</div></div>
+<div id="rsMsg" style="display:none;font-size:13px;line-height:1.4;padding:0 4px"></div>
+<div style="display:flex;gap:20px;flex:1;align-items:flex-start">
+<div class="card" style="flex:1.35;padding-bottom:12px"><div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div style="font-size:18px;font-weight:700;margin-right:auto">Puntos de restauración</div><div class="b2 g" id="rsDejar">Dejar los 3 últimos</div><div class="b2 rojo" id="rsBorrar" style="opacity:.45">Borrar seleccionados</div></div><div id="rsLista"></div><div style="font-size:11px;color:#B8B8C8;line-height:1.5;margin-top:8px">Un punto borrado ya no sirve para restaurar Windows, pero el historial de Nanix sigue pudiendo revertir ajustes. El más reciente nunca se borra.</div></div>
+<div class="card" style="flex:1;padding-bottom:12px"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Historial de cambios de Nanix</div><div id="rsHist"></div></div>
+</div>
+<div style="font-size:12px;color:#B8B8C8;line-height:1.5">Al pulsar Restaurar se abre el asistente de Windows, que te pide confirmación antes de reiniciar el PC. Tus archivos personales no se tocan.</div>
+</div>
+<div class="view" id="v-discord"><div><div style="font-size:28px;font-weight:700">Comunidad</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Nanix lo hacemos entre todos: cuéntanos qué te falta o qué falla.</div></div>
+<div id="cmMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div style="display:flex;gap:20px;align-items:stretch">
+<div class="card" style="flex:1.3;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px"><img src="discord.png" width="54" height="54" alt="Discord" style="flex:none;display:block"><div><div style="font-size:20px;font-weight:700">Únete al Discord de Nanix</div><div id="cmEstado" style="font-size:13px;color:#B8B8C8">Comprobando…</div></div></div>
+<div style="font-size:14px;line-height:1.7;color:#D0D0DC">&bull; Propón ideas y vota las de los demás<br>&bull; Cuenta un fallo y recibe ayuda<br>&bull; Entérate de las novedades antes que nadie</div>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><div class="b2" id="cmDiscord" style="width:auto;padding:12px 26px">Unirme al Discord</div><div class="b2 g" id="cmGithub" style="width:auto;padding:12px 26px">Reportar un fallo en GitHub</div></div></div>
+<div class="card" style="flex:1"><div style="font-size:18px;font-weight:700;margin-bottom:10px">Si algo falla</div>
+<div style="font-size:14px;line-height:1.7;color:#C8C8D6">1. Ve a <b>Ajustes de Nanix</b> y pulsa <b>Exportar registro</b>.<br>2. Se guarda un archivo en tu Escritorio.<br>3. Adjúntalo al contar el problema: ayuda mucho a arreglarlo.</div>
+<div style="font-size:12px;color:#9A9AAE;margin-top:14px;line-height:1.5">El registro solo contiene lo que ha hecho Nanix en tu PC. No incluye contraseñas ni archivos personales.</div></div>
+</div></div>
+<div class="view" id="v-ajustes"><div><div style="font-size:28px;font-weight:700">Ajustes de Nanix</div><div style="font-size:14px;color:#B8B8C8;margin-top:4px">Cómo se comporta la aplicación y cómo deshacer lo que ha hecho.</div></div>
+<div id="ajMsg" style="display:none;font-size:13px;line-height:1.5;padding:0 4px"></div>
+<div style="display:flex;gap:20px">
+<div class="card" style="flex:1"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Apariencia e idioma</div>
+<div class="fr"><div class="tt">Idioma<br><span>Se aplica al momento</span></div><div class="lg" data-notr><b data-lang="es">Español</b><b data-lang="en">English</b></div></div>
+<div class="fr"><div class="tt">Telarañas del menú<br><span>Adorno en la barra lateral</span></div><div class="sw on" id="ajTela"><b></b></div></div>
+<div class="fr"><div class="tt">Efectos de brillo<br><span>Resplandor en tarjetas, interruptores y botones</span></div><div class="sw on" id="ajBrillo"><b></b></div></div></div>
+<div class="card" style="flex:1"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Seguridad</div>
+<div class="fr"><div class="tt">Punto de restauración antes de cada cambio<br><span>No se puede desactivar</span></div><span class="tag t3" style="flex:none;width:auto;white-space:nowrap;margin-left:auto">OBLIGATORIO</span><div class="sw on" style="opacity:0.5;cursor:default"><b></b></div></div>
+<div class="fr"><div class="tt">Guardar el valor anterior de cada ajuste<br><span>Para poder revertirlos uno a uno</span></div><span class="tag t3" style="flex:none;width:auto;white-space:nowrap;margin-left:auto">OBLIGATORIO</span><div class="sw on" style="opacity:0.5;cursor:default"><b></b></div></div>
+<div class="fr"><div class="tt">Pedir confirmación antes de aplicar<br><span>Siempre activa: cada cambio pide un segundo clic</span></div><span class="tag t4" style="flex:none;width:auto;white-space:nowrap">SIEMPRE</span></div></div></div>
+<div class="card"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Ayuda y acerca de</div>
+<div class="fr"><div class="tt">Versión instalada<br><span>Nanix v0.1 · gratuito y sin envío de datos</span></div></div>
+<div class="fr"><div class="tt">Exportar registro de cambios<br><span>Guarda en tu Escritorio un archivo de texto con todo lo que ha hecho Nanix</span></div><div class="b2" id="ajExportar">Exportar</div></div>
+<div class="fr"><div class="tt">Licencias de terceros<br><span id="ajLicTxt" style="display:none;line-height:1.6">Nanix usa pywebview y psutil (licencia BSD de 3 cláusulas) y Python (licencia PSF). Las tipografías Space Grotesk y Exo 2 usan la licencia SIL Open Font License 1.1.</span></div><div class="b2" id="ajLic">Ver</div></div></div>
+<div class="card" style="border-color:#8A1A36"><div style="font-size:18px;font-weight:700;margin-bottom:8px">Restablecer</div>
+<div class="fr"><div class="tt">Restablecer los ajustes de Nanix<br><span>Vuelve a la apariencia inicial. No toca Windows ni el historial de cambios.</span></div><div class="b2 rojo" id="ajReset">Restablecer</div></div>
+<div class="fr"><div class="tt">Revertir todos los cambios hechos en Windows<br><span id="ajRevInfo">Deshace cada ajuste que aplicó Nanix con el valor que guardó. Las apps quitadas con Debloat no vuelven solas: se reinstalan desde la Microsoft Store.</span></div><span class="tag t4" style="flex:none;width:auto;white-space:nowrap">PIDE CONFIRMACIÓN</span><div class="b2 sol" id="ajRevertir">Revertir todo</div></div>
+<div style="font-size:12px;color:#B8B8C8;padding-top:8px">Antes de revertir, Nanix crea un punto de restauración por si quieres volver atrás.</div></div>
+<div style="font-size:12px;color:#B8B8C8;line-height:1.6">Más opciones (tema claro, avisos de nuevas versiones e iniciar con Windows) llegarán en próximas versiones.</div></div>
+<div class="view" id="v-otra"><div style="font-size:28px;font-weight:700" id="otraTitulo">—</div>
+<div class="card" style="max-width:560px"><div style="font-size:18px;font-weight:700">Pantalla en construcción</div><div style="font-size:14px;color:#C8C8D6;margin-top:8px;line-height:1.5">Esta pantalla se construirá en uno de los próximos pasos. Por ahora solo funciona Inicio.</div></div></div>
+</div>
+<script src="idioma.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const H=60,cpuH=[],ramH=[];
+const gb=b=>(b/1073741824).toFixed(1)+' GB';
+const tam=b=>b>=1073741824?gb(b):(b<=0?'0 MB':(b<1048576?'< 1 MB':Math.round(b/1048576)+' MB'));
+const setRing=(el,pct)=>{el.setAttribute('stroke-dasharray',(Math.max(0,Math.min(100,pct))*2.8903).toFixed(1)+' 289.03')};
+function pathOf(a){return a.map((v,i)=>{const x=(600*(H-a.length+i)/(H-1)).toFixed(1),y=(170*(1-v/100)).toFixed(1);return(i?'L':'M')+x+' '+y}).join(' ')}
+document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>{
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));n.classList.add('on');$('gear').classList.remove('on');$('dsc').classList.remove('on');
+ const v=n.dataset.view,hay=!!$('v-'+v);
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+ $(hay?'v-'+v:'v-otra').classList.add('on');
+ $('otraTitulo').textContent=n.dataset.title;
+ if(v==='restauracion')rsCargar();
+ if(v==='diagnostico'&&!dgHecho)dgAnalizar();
+ if(v==='drivers'&&!dvHecho)dvCargar();
+ if(v==='limpieza'&&!lmHecho)lmInicio();
+ if(v==='programas'&&!pgHecho)pgCargar();
+ if(v==='rendimiento')rdCargar();
+ if(v==='privacidad')pvCargar();
+ if(v==='debloat')dbCargar();
+ if(v==='red'){rnCargar();gbIniciar()}
+}));
+function pintarInfo(i){
+ $('winver').textContent=i.windows;
+ $('cpuModel').textContent=i.cpu;$('cpuCores').textContent=(i.nucleos||'?')+' / '+(i.hilos||'?');
+ $('gpuModel').textContent=i.gpu||'No detectada';
+ $('ramModel').textContent=gb(i.ram_total)+' de memoria';
+ $('ramMhz').textContent=i.ram_mhz?i.ram_mhz+' MHz':'No disponible';
+ $('cpuTemp').textContent='Próximamente';
+}
+function pintar(d){
+ const c=d.cpu.pct;
+ setRing($('cpuRing'),c);$('cpuPct').textContent=Math.round(c)+'%';
+ $('cpuGhz').textContent=d.cpu.ghz?d.cpu.ghz.toFixed(2)+' GHz':'No disponible';
+ setRing($('ramRing'),d.ram.pct);$('ramPct').textContent=Math.round(d.ram.pct)+'%';
+ $('ramUsada').textContent=gb(d.ram.usada);$('ramLibre').textContent=gb(d.ram.libre);
+ if(d.gpu){setRing($('gpuRing'),d.gpu.pct);$('gpuPct').textContent=Math.round(d.gpu.pct)+'%';
+  $('gpuVram').textContent=gb(d.gpu.vram_usada)+' / '+gb(d.gpu.vram_total);$('gpuTemp').textContent=Math.round(d.gpu.temp)+' °C';$('gpuEstado').textContent='Leída con nvidia-smi';}
+ else{setRing($('gpuRing'),0);$('gpuPct').textContent='—';$('gpuVram').textContent='No disponible';$('gpuTemp').textContent='No disponible';$('gpuEstado').textContent='Solo NVIDIA por ahora';}
+ const k=d.disco;
+ $('dskName').textContent='DISCO LOCAL ('+k.unidad+')';setRing($('dskRing'),k.pct);$('dskPct').textContent=Math.round(k.pct)+'%';
+ $('dskUsado').textContent=gb(k.usado);$('dskLibre').textContent=gb(k.libre);$('dskTotal').textContent=gb(k.total);
+ cpuH.push(c);ramH.push(d.ram.pct);if(cpuH.length>H){cpuH.shift();ramH.shift()}
+ $('pCpu').setAttribute('d',pathOf(cpuH));$('pRam').setAttribute('d',pathOf(ramH));
+ $('lgCpu').textContent=Math.round(c)+'%';$('lgRam').textContent=Math.round(d.ram.pct)+'%';
+}
+let ocupado=false;
+async function tick(){if(ocupado)return;ocupado=true;try{pintar(await pywebview.api.lectura())}catch(e){}ocupado=false}
+
+let rpModo=null,rpConfirm=false,rpOcupado=false,rpTimer=null;
+function rpPintar(color,borde,titulo,sub,boton){
+ $('rpDot').style.background=color;$('rpCard').style.borderColor=borde;
+ $('rpTitulo').textContent=titulo;$('rpSub').textContent=sub;
+ const b=$('rpBtn');if(boton){b.style.display='block';b.textContent=boton}else{b.style.display='none'}
+}
+async function rpEstado(){
+ let e;try{e=await pywebview.api.estado_restauracion()}catch(x){rpPintar('#9A9AAE','#5A4A55','Punto de restauración','No se pudo comprobar',null);return}
+ if(!e.admin){rpModo=null;rpPintar('#FFB020','#7A5A12','Sin permisos de administrador','Cierra Nanix y ábrelo de nuevo aceptando el aviso de Windows',null);return}
+ if(!e.proteccion){rpModo='activar';rpPintar('#FFB020','#7A5A12','Protección del sistema desactivada','Hace falta activarla para crear puntos de restauración','Activar');return}
+ rpModo='crear';
+ const u=e.puntos&&e.puntos[0];
+ rpPintar('#34E07F','#14391F','Punto de restauración listo',u?('Último: '+u.Fecha+' · '+u.Description):'Todavía no hay ningún punto','Crear ahora');
+}
+$('rpBtn').addEventListener('click',async()=>{
+ if(rpOcupado||!rpModo)return;
+ if(!rpConfirm){rpConfirm=true;const t=$('rpBtn').textContent;$('rpBtn').textContent='Pulsa otra vez para confirmar';
+  clearTimeout(rpTimer);rpTimer=setTimeout(()=>{rpConfirm=false;$('rpBtn').textContent=rpModo==='activar'?'Activar':'Crear ahora'},4000);return}
+ rpConfirm=false;clearTimeout(rpTimer);rpOcupado=true;$('rpBtn').style.display='none';
+ try{
+  if(rpModo==='activar'){
+   $('rpSub').textContent='Activando la protección…';
+   const r=await pywebview.api.activar_proteccion();
+   if(!r.ok){rpPintar('#FF3355','#8A1A36','No se pudo activar',r.mensaje,'Activar');rpOcupado=false;return}
+  }else{
+   $('rpSub').textContent='Creando el punto… puede tardar hasta un minuto';
+   const r=await pywebview.api.crear_punto('Nanix: punto de prueba');
+   if(!r.ok){rpPintar('#FF3355','#8A1A36','No se pudo crear el punto',r.mensaje,'Crear ahora');rpOcupado=false;return}
+  }
+ }catch(x){rpPintar('#FF3355','#8A1A36','Error inesperado',String(x),null);rpOcupado=false;return}
+ rpOcupado=false;await rpEstado();
+});
+
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function rsFecha(f){
+ const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/.exec(f||'');if(!m)return f||'—';
+ const d=new Date(+m[1],+m[2]-1,+m[3]),h=new Date();h.setHours(0,0,0,0);
+ const dias=Math.round((h-d)/86400000),hora=m[4]+':'+m[5];
+ if(dias===0)return 'Hoy, '+hora;if(dias===1)return 'Ayer, '+hora;
+ return (+m[3])+' '+MESES[+m[2]-1]+(+m[1]!==h.getFullYear()?' '+m[1]:'')+', '+hora;
+}
+function rsMsg(texto,color){const e=$('rsMsg');if(!texto){e.style.display='none';return}e.style.display='block';e.style.color=color||'#C8C8D6';e.textContent=texto}
+function rsEstadoPintar(color,borde,tit,sub){$('rsDot').style.background=color;$('rsEstado').style.borderColor=borde;$('rsTit').textContent=tit;$('rsSub').textContent=sub}
+let rsOcupado=false,rsModo=null;
+async function rsCargar(){
+ if(rsOcupado)return;
+ rsHistoria();
+ let e;try{e=await pywebview.api.restauracion_completa()}catch(x){rsEstadoPintar('#9A9AAE','#5A4A55','No se pudo comprobar','Cierra Nanix y ábrelo de nuevo');return}
+ $('rsActivar').style.display='none';$('rsEsp').style.display='none';rsModo=null;
+ if(!e.admin){rsEstadoPintar('#FFB020','#7A5A12','Sin permisos de administrador','Cierra Nanix y ábrelo de nuevo aceptando el aviso de Windows');$('rsLista').innerHTML='';return}
+ if(!e.proteccion){rsModo='activar';rsEstadoPintar('#FFB020','#7A5A12','Protección del sistema desactivada','Hace falta activarla para crear puntos de restauración');$('rsActivar').style.display='block'}
+ else{rsModo='crear';rsEstadoPintar('#34E07F','#14391F','Protección del sistema activada','Windows reserva espacio en el disco C: para los puntos de restauración.')
+  if(e.usado!=null){$('rsEsp').style.display='block';
+   const lim=e.maximo!=null&&e.maximo<1e15;
+   $('rsEspTxt').innerHTML='<b>'+gb(e.usado)+'</b>'+(lim?' de '+gb(e.maximo):'');
+   $('rsBarra').style.display=lim?'block':'none';if(lim)$('rsBarraB').style.width=Math.min(100,e.usado/e.maximo*100).toFixed(1)+'%'}}
+ const p=e.puntos||[];
+ $('rsLista').innerHTML=p.length?p.map((x,i)=>{const n=/^nanix/i.test(x.Description||'');
+  return '<div class="fr">'+(i===0?'<div class="rsck" style="width:16px;flex:none;opacity:.3" title="El más reciente se conserva">🔒</div>':'<input type="checkbox" class="rsck" data-sec="'+esc(x.SequenceNumber)+'" style="width:16px;height:16px;flex:none;accent-color:#FF3355;cursor:pointer">')+'<div class="fe">'+esc(rsFecha(x.Fecha))+'</div><div class="tt">'+esc(x.Description||'(sin nombre)')+'</div><span class="tag '+(n?'t3':'t4')+'">'+(n?'NANIX':'WINDOWS')+'</span><div class="b2 rojo" data-acc="restaurar">Restaurar</div></div>'}).join('')
+  :'<div class="fr"><div class="tt" style="color:#C8C8D6">Todavía no hay ningún punto de restauración.</div></div>';
+}
+$('rsLista').addEventListener('click',async ev=>{
+ if(ev.target.closest('.rsck'))rsSel();
+ if(!ev.target.closest('[data-acc="restaurar"]'))return;
+ const r=await pywebview.api.abrir_asistente_restaurar();
+ rsMsg(r.ok?'Se abrió el asistente de Windows. Elige el punto y sigue sus pasos.':'No se pudo abrir el asistente: '+(r.mensaje||''),r.ok?'#C8C8D6':'#FF5C78');
+});
+$('rsEspacio').addEventListener('click',async()=>{
+ const r=await pywebview.api.abrir_espacio();
+ rsMsg(r.ok?'Se abrió la ventana de Windows. Pulsa Configurar para cambiar el espacio.':'No se pudo abrir: '+(r.mensaje||''),r.ok?'#C8C8D6':'#FF5C78');
+});
+function rsMarcados(){return [...document.querySelectorAll('#rsLista input.rsck:checked')].map(c=>+c.dataset.sec)}
+let rsBConf=false,rsBTimer=null;
+function rsBReset(){rsBConf=false;clearTimeout(rsBTimer);const n=rsMarcados().length;const b=$('rsBorrar');b.textContent=n?'Borrar seleccionados ('+n+')':'Borrar seleccionados';b.style.opacity=n?'1':'.45'}
+function rsSel(){rsBReset()}
+$('rsDejar').addEventListener('click',()=>{
+ const cks=[...document.querySelectorAll('#rsLista input.rsck')];
+ cks.forEach((c,i)=>{c.checked=i>=2});rsBReset();
+ rsMsg(cks.length>2?'Marcados '+(cks.length-2)+' puntos antiguos. Pulsa "Borrar seleccionados" para confirmar.':'Ya tienes 3 puntos o menos: no hay nada antiguo que borrar.','#C8C8D6');
+});
+$('rsBorrar').addEventListener('click',async()=>{
+ if(rsOcupado)return;const sel=rsMarcados();
+ if(!sel.length){rsMsg('Marca primero los puntos que quieras borrar.','#FFB020');return}
+ const b=$('rsBorrar');
+ if(!rsBConf){rsBConf=true;b.textContent='Pulsa otra vez: borrar '+sel.length+' (no se puede deshacer)';clearTimeout(rsBTimer);rsBTimer=setTimeout(rsBReset,5000);return}
+ rsBConf=false;clearTimeout(rsBTimer);rsOcupado=true;b.style.opacity='.5';b.textContent='Borrando…';rsMsg('');
+ try{const r=await pywebview.api.puntos_borrar(sel);
+  if(r.ok){let t='Borrados '+r.borrados+(r.pedidos!==r.borrados?' de '+r.pedidos:'')+' puntos.';
+   if(r.antes&&r.despues)t+=' Espacio usado: '+gb(r.antes)+' → '+gb(r.despues)+'.';
+   rsMsg(t,'#34E07F')}else rsMsg(r.mensaje,'#FF5C78')}
+ catch(x){rsMsg('Error inesperado: '+x,'#FF5C78')}
+ rsOcupado=false;await rsCargar();rsBReset();
+});
+
+let cmEn={discord:false,github:false};
+async function cmCargar(){
+ try{cmEn=await pywebview.api.comunidad_enlaces()}catch(e){}
+ $('cmEstado').textContent=cmEn.discord?'Servidor abierto a todos':'Muy pronto: estamos preparando el servidor';
+ $('cmDiscord').style.opacity=cmEn.discord?'1':'.45';$('cmDiscord').textContent=cmEn.discord?'Unirme al Discord':'Discord: muy pronto';
+ $('cmGithub').style.opacity=cmEn.github?'1':'.45';
+}
+function cmMsg(t,c){const e=$('cmMsg');e.style.display=t?'block':'none';e.textContent=t||'';e.style.color=c||'#C8C8D6'}
+async function cmAbrir(k){
+ if(!cmEn[k]){cmMsg('Este enlace estará disponible muy pronto.','#FFB020');return}
+ cmMsg('');const r=await pywebview.api.abrir_comunidad(k);if(!r.ok)cmMsg(r.mensaje||'No se pudo abrir el enlace.','#FF5C78')
+}
+$('cmDiscord').addEventListener('click',()=>cmAbrir('discord'));
+$('cmGithub').addEventListener('click',()=>cmAbrir('github'));
+
+let rsConf=false,rsTimer=null;
+$('rsCrear').addEventListener('click',async()=>{
+ if(rsOcupado||!rsModo){if(!rsModo)rsMsg('Primero hay que activar la protección del sistema.','#FFB020');return}
+ const b=$('rsCrear');
+ if(rsModo!=='crear')return;
+ if(!rsConf){rsConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(rsTimer);rsTimer=setTimeout(()=>{rsConf=false;b.textContent='Crear punto ahora'},4000);return}
+ rsConf=false;clearTimeout(rsTimer);rsOcupado=true;b.style.opacity='.5';b.textContent='Creando… puede tardar hasta un minuto';rsMsg('');
+ try{const r=await pywebview.api.crear_punto('Nanix: punto manual');
+  rsMsg(r.ok?'Punto creado y comprobado.':'No se pudo crear el punto: '+r.mensaje,r.ok?'#34E07F':'#FF5C78')}
+ catch(x){rsMsg('Error inesperado: '+x,'#FF5C78')}
+ rsOcupado=false;b.style.opacity='1';b.textContent='Crear punto ahora';await rsCargar();rpEstado();
+});
+$('rsActivar').addEventListener('click',async()=>{
+ if(rsOcupado)return;rsOcupado=true;rsMsg('Activando la protección…');
+ try{const r=await pywebview.api.activar_proteccion();rsMsg(r.mensaje,r.ok?'#34E07F':'#FF5C78')}catch(x){rsMsg('Error inesperado: '+x,'#FF5C78')}
+ rsOcupado=false;await rsCargar();rpEstado();
+});
+
+let dgHecho=false,dgOcupado=false;
+function dgMsg(t,c){const e=$('dgMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+function irA(v){const n=document.querySelector('.nav[data-view="'+v+'"]');if(n)n.click()}
+async function dgAnalizar(){
+ if(dgOcupado)return;dgOcupado=true;dgMsg('');
+ $('dgAnalizar').style.opacity='.5';$('dgAnalizar').textContent='Analizando…';
+ $('dgNota').textContent='—';$('dgRing').setAttribute('stroke-dasharray','0 377');$('dgEtq').textContent='Analizando…';
+ $('dgRes').innerHTML='Puede tardar unos segundos.<br>&nbsp;<br>&nbsp;';
+ let r;try{r=await pywebview.api.diagnostico()}catch(x){dgMsg('No se pudo analizar el PC: '+x,'#FF5C78');dgOcupado=false;$('dgAnalizar').style.opacity='1';$('dgAnalizar').textContent='Analizar de nuevo';$('dgEtq').textContent='Sin resultado';return}
+ dgHecho=true;
+ const sis=r.sistema;$('dgSis').textContent=sis.windows;$('dgCpu').textContent=sis.cpu;$('dgGpu').textContent=sis.gpu;$('dgRam').textContent=sis.ram;$('dgDisco').textContent=sis.disco;
+ $('dgNota').textContent=r.nota;$('dgRing').setAttribute('stroke-dasharray',(r.nota*3.7699).toFixed(1)+' 377');$('dgEtq').textContent=r.etiqueta;
+ $('dgRes').innerHTML=r.avisos+(r.avisos===1?' recomendación':' recomendaciones')+'<br>'+r.correctos+(r.correctos===1?' cosa correcta':' cosas correctas')+'<br>Último análisis: '+esc(r.fecha);
+ const ord=[...r.checks].sort((a,b)=>(a.nivel==='ok')-(b.nivel==='ok'));
+ $('dgLista').innerHTML=ord.map(c=>{
+  const ok=c.nivel==='ok';
+  const tag=c.riesgo?'<span class="tag '+(c.riesgo==='bajo'?'t1':'t2')+' w">RIESGO '+c.riesgo.toUpperCase()+'</span>':'<span class="tag w sin"></span>';
+  const bt=c.accion?'<div class="act" data-ir="'+esc(c.accion[1])+'">'+esc(c.accion[0])+'</div>':'<div style="width:78px;flex:none"></div>';
+  return '<div class="fr"><i class="pt" style="background:'+(ok?'#34E07F':'#FFB020')+'"></i><div class="tt">'+esc(c.titulo)+'<br><span>'+esc(c.detalle)+'</span></div>'+tag+bt+'</div>'}).join('');
+ dgOcupado=false;$('dgAnalizar').style.opacity='1';$('dgAnalizar').textContent='Analizar de nuevo';
+}
+$('dgAnalizar').addEventListener('click',dgAnalizar);
+$('dgLista').addEventListener('click',ev=>{const b=ev.target.closest('[data-ir]');if(b)irA(b.dataset.ir)});
+$('dgExportar').addEventListener('click',async()=>{
+ if(!dgHecho){dgMsg('Primero hay que terminar el análisis.','#FFB020');return}
+ try{const r=await pywebview.api.exportar_informe();
+  dgMsg(r.ok?'Informe guardado en tu Escritorio: '+r.ruta:r.mensaje,r.ok?'#34E07F':'#FF5C78')}
+ catch(x){dgMsg('Error inesperado: '+x,'#FF5C78')}
+});
+
+let dvHecho=false,dvOcupado=false,dvConf=false,dvTimer=null;
+function dvMsg(t,c){const e=$('dvMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+function fechaCorta(f){const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(f||'');return m?(+m[3])+' '+MESES[+m[2]-1]+' '+m[1]:'—'}
+const DV_TAG={aldia:['t1','AL DÍA'],revisar:['t2','REVISAR'],windows:['t4','WINDOWS'],sindato:['t4','SIN FECHA']};
+async function dvCargar(){
+ if(dvOcupado)return;dvOcupado=true;dvMsg('');
+ $('dvDetectar').style.opacity='.5';$('dvDetectar').textContent='Detectando…';
+ let r;try{r=await pywebview.api.drivers()}catch(x){r={ok:false,mensaje:String(x)}}
+ dvOcupado=false;$('dvDetectar').style.opacity='1';$('dvDetectar').textContent='Detectar de nuevo';
+ if(!r.ok){dvMsg('No se pudieron detectar los drivers: '+(r.mensaje||''),'#FF5C78');$('dvLista').innerHTML='<div class="fr"><div class="tt" style="color:#C8C8D6">Sin resultado.</div></div>';return}
+ dvHecho=true;
+ $('dvTotal').textContent=r.filas.length;$('dvViejos').textContent=r.antiguos;$('dvHora').textContent=r.hora;
+ $('dvLista').innerHTML=r.filas.length?r.filas.map(f=>{
+  const t=DV_TAG[f.estado]||DV_TAG.sindato;
+  const b=f.web?'<div class="b2 rojo dwb" style="text-align:center;padding:7px 8px" data-web="'+esc(f.web.clave)+'">'+esc(f.web.texto)+'</div>'
+    :'<div class="dwb" style="font-size:11px;color:#9A9AAE;text-align:center">'+(f.estado==='windows'?'Lo gestiona Windows':'')+'</div>';
+  return '<div class="fr"><div class="tt"><b>'+esc(f.tipo)+'</b><br><span>'+esc(f.nombre)+'</span></div><div class="dw">'+esc(f.version)+'</div><div class="dwf">'+esc(fechaCorta(f.fecha))+'</div><span class="tag '+t[0]+' dwe" style="width:90px">'+t[1]+'</span>'+b+'</div>'}).join('')
+  :'<div class="fr"><div class="tt" style="color:#C8C8D6">No se detectó ningún dispositivo de la lista.</div></div>';
+ const p=r.placa||{};
+ if(p.texto){$('dvPlaca').style.display='flex';$('dvPlacaTxt').textContent=p.texto;
+  const pb=$('dvPlacaBtn');if(p.web){pb.style.display='block';pb.textContent=p.web.texto;pb.dataset.web=p.web.clave}else pb.style.display='none'}
+ else $('dvPlaca').style.display='none';
+}
+async function dvAbrir(clave){const r=await pywebview.api.abrir_web(clave);if(!r.ok)dvMsg('No se pudo abrir la web: '+(r.mensaje||''),'#FF5C78')}
+$('dvLista').addEventListener('click',ev=>{const b=ev.target.closest('[data-web]');if(b)dvAbrir(b.dataset.web)});
+$('dvPlacaBtn').addEventListener('click',()=>dvAbrir($('dvPlacaBtn').dataset.web));
+$('dvDetectar').addEventListener('click',dvCargar);
+$('dvPunto').addEventListener('click',async()=>{
+ if(dvOcupado)return;const b=$('dvPunto');
+ if(!dvConf){dvConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(dvTimer);dvTimer=setTimeout(()=>{dvConf=false;b.textContent='Crear punto de restauración'},4000);return}
+ dvConf=false;clearTimeout(dvTimer);dvOcupado=true;b.style.opacity='.5';b.textContent='Creando… puede tardar hasta un minuto';dvMsg('');
+ try{const r=await pywebview.api.crear_punto('Nanix: antes de actualizar drivers');
+  dvMsg(r.ok?'Punto creado y comprobado. Ya puedes actualizar un driver con tranquilidad.':'No se pudo crear el punto: '+r.mensaje,r.ok?'#34E07F':'#FF5C78')}
+ catch(x){dvMsg('Error inesperado: '+x,'#FF5C78')}
+ dvOcupado=false;b.style.opacity='1';b.textContent='Crear punto de restauración';rpEstado();
+});
+
+let lmHecho=false,lmOcupado=false,lmDatos=null,lmSel={},lmUnidad=null,lmListaDiscos=[];
+const LM_COL=['#FF3355','#FF5C78','#FF8FA3','#E0123A','#FFC2CC','#B0001F','#FF7A90'];
+function lmMsg(t,c){const e=$('lmMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+async function lmInicio(){
+ if(lmOcupado)return;
+ try{lmListaDiscos=await pywebview.api.limpieza_discos()}catch(x){lmListaDiscos=[]}
+ if(!lmListaDiscos.length){lmMsg('No se pudo leer la lista de discos.','#FF5C78');return}
+ lmUnidad=lmUnidad||lmListaDiscos[0].unidad;lmPintarDiscos();await lmEscanear();
+}
+function lmPintarDiscos(){
+ $('lmDiscosFila').style.display=lmListaDiscos.length>1?'flex':'none';
+ $('lmDiscos').innerHTML=lmListaDiscos.map(d=>'<div class="disco'+(d.unidad===lmUnidad?' on':'')+'" data-u="'+esc(d.unidad)+'"><b>'+esc(d.unidad)+'  '+esc(d.nombre)+'</b><span>'+gb(d.total)+'</span></div>').join('');
+}
+async function lmEscanear(){
+ if(lmOcupado)return;lmOcupado=true;lmMsg('');
+ $('lmEscanear').style.opacity='.5';$('lmEscanear').textContent='Midiendo…';
+ $('lmSel').textContent='—';$('lmDe').textContent='Midiendo…';
+ let r;try{r=await pywebview.api.limpieza_escanear(lmUnidad)}catch(x){r={ok:false,mensaje:String(x)}}
+ lmOcupado=false;$('lmEscanear').style.opacity='1';$('lmEscanear').textContent='Escanear de nuevo';
+ if(!r.ok){lmMsg('No se pudo medir: '+(r.mensaje||''),'#FF5C78');return}
+ lmHecho=true;lmDatos=r;lmSel={};r.categorias.forEach(c=>{lmSel[c.id]=!!c.defecto&&c.bytes>0});lmPintar();
+}
+function lmPintar(){
+ const r=lmDatos;if(!r)return;
+ const borrables=r.categorias.filter(c=>c.id!=='windowsold');
+ const total=borrables.reduce((a,c)=>a+c.bytes,0),sel=borrables.reduce((a,c)=>a+(lmSel[c.id]?c.bytes:0),0);
+ const aprox=borrables.some(c=>!c.completo)?'al menos ':'';
+ $('lmSel').textContent=tam(sel);$('lmDe').textContent='de '+aprox+tam(total)+' encontrados';
+ $('lmPct').textContent=(total?Math.round(sel/total*100):0)+'% elegido';$('lmTot').textContent=tam(total)+' en total';
+ let i=0;const segs=borrables.filter(c=>lmSel[c.id]&&c.bytes>0).map(c=>'<div class="seg" style="width:'+(c.bytes/total*100).toFixed(2)+'%;background:'+LM_COL[(i++)%LM_COL.length]+'"></div>');
+ if(total>sel)segs.push('<div class="seg no" style="width:'+((total-sel)/total*100).toFixed(2)+'%;box-sizing:border-box"></div>');
+ $('lmBarra').innerHTML=total?segs.join(''):'<div class="seg no" style="width:100%;box-sizing:border-box"></div>';
+ $('lmLegE').textContent='Elegido '+tam(sel);$('lmLegN').textContent='No elegido '+tam(total-sel);
+ $('lmLibre').textContent=gb(r.libre);$('lmDesp').textContent=gb(r.libre+sel);
+ $('lmUsoTxt').textContent='Disco '+r.unidad+' usado';
+ const ahora=Math.round((r.total-r.libre)/r.total*100),luego=Math.round((r.total-r.libre-sel)/r.total*100);
+ $('lmUso').textContent=ahora+'% a '+luego+'%';
+ $('lmLista').innerHTML=r.categorias.map(c=>{
+  const tag=c.riesgo==='alto'?'<span class="tag t3 w">RIESGO ALTO</span>':'<span class="tag w sin"></span>';
+  const sw=c.id==='windowsold'?'<div class="sw" style="opacity:.35;cursor:not-allowed"><b></b></div>':'<div class="sw'+(lmSel[c.id]?' on':'')+'" data-c="'+esc(c.id)+'"><b></b></div>';
+  return '<div class="fr">'+sw+'<div class="tt">'+esc(c.titulo)+'<br><span>'+esc(c.detalle)+'</span></div>'+tag+'<div class="sz">'+(c.completo?'':'≥ ')+tam(c.bytes)+'</div></div>'}).join('');
+}
+$('lmLista').addEventListener('click',ev=>{const b=ev.target.closest('[data-c]');if(!b||!lmDatos)return;lmSel[b.dataset.c]=!lmSel[b.dataset.c];lmPintar()});
+$('lmDiscos').addEventListener('click',async ev=>{const d=ev.target.closest('[data-u]');if(!d||lmOcupado||d.dataset.u===lmUnidad)return;lmUnidad=d.dataset.u;lmPintarDiscos();await lmEscanear()});
+$('lmEscanear').addEventListener('click',lmEscanear);
+let lmConf=false,lmTimer=null;
+$('lmLimpiar').addEventListener('click',async()=>{
+ if(lmOcupado||!lmDatos)return;
+ const ids=lmDatos.categorias.filter(c=>lmSel[c.id]&&c.bytes>0&&c.id!=='windowsold').map(c=>c.id);
+ const b=$('lmLimpiar');
+ if(!ids.length){lmMsg('No hay nada elegido para limpiar.','#FFB020');return}
+ if(!lmConf){lmConf=true;b.textContent='Pulsa otra vez para confirmar';
+  lmMsg('Se creará un punto de restauración y después se borrará lo elegido. Si quieres limpiar también la caché de los navegadores, ciérralos antes.','#C8C8D6');
+  clearTimeout(lmTimer);lmTimer=setTimeout(()=>{lmConf=false;b.textContent='Limpiar ahora'},5000);return}
+ lmConf=false;clearTimeout(lmTimer);lmOcupado=true;b.style.opacity='.5';b.textContent='Creando punto y limpiando…';
+ lmMsg('Creando el punto de restauración y limpiando. Puede tardar un par de minutos; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.limpieza_borrar(lmUnidad,ids)}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ lmOcupado=false;b.style.opacity='1';b.textContent='Limpiar ahora';
+ if(!r.ok){lmMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ await lmEscanear();
+ lmMsg('Limpieza hecha: se liberaron '+tam(r.liberado)+'.'+(r.saltados?' '+r.saltados+' elementos estaban en uso o eran recientes y se dejaron como estaban.':''),'#34E07F');
+ rpEstado();
+});
+
+async function rsHistoria(){
+ let l=[];try{l=await pywebview.api.cambios_listar()}catch(x){}
+ $('rsHist').innerHTML=l.length?l.map(c=>c.area==='debloat'?'<div class="fr"><div class="tt">App desinstalada: '+esc(c.titulo)+'<br><span>Reinstálala desde la Microsoft Store · '+esc(rsFecha(c.fecha))+'</span></div><div class="b2 rojo" data-store="1">Microsoft Store</div></div>':'<div class="fr"><div class="tt"'+(c.revertido?' style="opacity:.5"':'')+'>'+(c.area==='rendimiento'?'Rendimiento':c.area==='privacidad'?'Privacidad':c.area==='red'?'Red':'Programa de inicio')+': <span'+(c.revertido?' style="text-decoration:line-through"':'')+'>'+esc(c.titulo)+'</span><br><span>'+(typeof c.despues==='string'?esc(c.despues):(c.despues?'Activado':'Desactivado'))+' · '+esc(rsFecha(c.fecha))+(c.revertido?' · revertido':'')+'</span></div>'+(c.revertido?'':'<div class="b2 rojo" data-rev="'+esc(c.id)+'">Revertir</div>')+'</div>').join('')
+  :'<div class="fr"><div class="tt" style="color:#C8C8D6">Aún no hay cambios de Nanix.<br><span>Cuando apliques ajustes, aparecerán aquí con un botón para revertir cada uno.</span></div></div>';
+}
+$('rsHist').addEventListener('click',async ev=>{
+ if(ev.target.closest('[data-store]')){try{pywebview.api.abrir_store()}catch(x){}return}
+ const b=ev.target.closest('[data-rev]');if(!b||rsOcupado)return;
+ if(!b.dataset.conf){b.dataset.conf='1';b.textContent='¿Seguro?';setTimeout(()=>{if(b.isConnected){delete b.dataset.conf;b.textContent='Revertir'}},4000);return}
+ rsOcupado=true;b.style.opacity='.5';b.textContent='Revirtiendo…';rsMsg('Creando el punto de restauración y revirtiendo. Puede tardar un minuto.','#C8C8D6');
+ let r;try{r=await pywebview.api.cambios_revertir(b.dataset.rev)}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ rsOcupado=false;
+ rsMsg(r.ok?r.mensaje:(r.mensaje||(r.fallos||[]).join(' ')||'No se pudo revertir.'),r.ok?'#34E07F':'#FF5C78');
+ pgHecho=false;rdHecho=false;pvHecho=false;rnHecho=false;await rsCargar();rpEstado();
+});
+
+let pgHecho=false,pgOcupado=false,pgDatos=[],pgPend={},pgFiltro='todos',pgConf=false,pgTimer=null;
+function pgMsg(t,c){const e=$('pgMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+const pgOn=e=>(e.id in pgPend)?pgPend[e.id]:e.activo;
+const PG_IMP={alto:['t3','ALTO'],medio:['t2','MEDIO'],bajo:['t1','BAJO'],sindato:['t4','—']};
+async function pgCargar(){
+ if(pgOcupado)return;pgOcupado=true;pgMsg('');
+ $('pgActualizar').style.opacity='.5';$('pgActualizar').textContent='Leyendo…';
+ let r;try{r=await pywebview.api.inicio_listar()}catch(x){r={ok:false,mensaje:String(x)}}
+ pgOcupado=false;$('pgActualizar').style.opacity='1';$('pgActualizar').textContent='Actualizar lista';
+ if(!r.ok){pgMsg('No se pudo leer la lista: '+(r.mensaje||''),'#FF5C78');return}
+ pgHecho=true;pgDatos=r.programas;
+ const ids=new Set(pgDatos.map(e=>e.id));Object.keys(pgPend).forEach(k=>{if(!ids.has(k))delete pgPend[k]});
+ pgPintar();
+}
+function pgPintar(){
+ const act=pgDatos.filter(e=>e.activo);
+ $('pgAct').textContent=act.length;$('pgDe').textContent='de '+pgDatos.length+(pgDatos.length===1?' programa':' programas');
+ $('pgPes').textContent=act.filter(e=>e.impacto==='alto').length;
+ $('pgRam').textContent=tam(act.reduce((a,e)=>a+(e.ram||0),0));
+ const rec=pgDatos.filter(e=>e.recomendado&&pgOn(e)).length;
+ $('pgRecom').textContent='Desactivar recomendados ('+rec+')';$('pgRecom').style.opacity=rec?'1':'.5';
+ const n=Object.keys(pgPend).length;
+ $('pgPend').style.display=n?'flex':'none';$('pgPendN').textContent=n+(n===1?' cambio pendiente':' cambios pendientes');
+ document.querySelectorAll('#pgFiltros .fl').forEach(f=>f.classList.toggle('on',f.dataset.f===pgFiltro));
+ const vis=pgDatos.filter(e=>pgFiltro==='todos'||(pgFiltro==='activos'&&pgOn(e))||(pgFiltro==='desactivados'&&!pgOn(e))||(pgFiltro==='recomendados'&&e.recomendado));
+ $('pgLista').innerHTML=vis.length?vis.map(e=>{
+  const on=pgOn(e),pend=(e.id in pgPend),t=PG_IMP[e.impacto]||PG_IMP.sindato;
+  const sw='<div class="sw'+(on?' on':'')+(pend?' pend':'')+'" data-p="'+esc(e.id)+'"'+(e.protegido?' style="opacity:.45;cursor:not-allowed"':'')+'><b></b></div>';
+  return '<div class="fr">'+sw+'<div class="tt"><b>'+esc(e.nombre)+'</b>'+(e.recomendado?'<span class="rec">RECOMENDADO</span>':'')+'<br><span>'+esc(e.editor||'—')+(e.protegido?' · protege tu PC':'')+'</span></div><span class="tag '+t[0]+' pw">'+t[1]+'</span><div style="width:130px;font-size:13px;color:#C8C8D6;flex:none">'+esc(e.origen)+'</div><div style="width:90px;text-align:right;font-size:14px;font-weight:700;flex:none;'+(e.ram==null?'color:#9A9AAE':'')+'">'+(e.ram==null?'—':tam(e.ram))+'</div></div>'}).join('')
+  :'<div class="fr"><div class="tt" style="color:#C8C8D6">'+(pgDatos.length?'No hay programas en este filtro.':'No se ha encontrado ningún programa de inicio.<br><span>Es buena señal: tu PC arranca limpio.</span>')+'</div></div>';
+}
+$('pgLista').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-p]');if(!b||pgOcupado)return;
+ const e=pgDatos.find(x=>x.id===b.dataset.p);if(!e)return;
+ if(e.protegido){pgMsg('«'+e.nombre+'» protege tu PC y no se puede desactivar desde Nanix.','#FFB020');return}
+ const nuevo=!pgOn(e);if(nuevo===e.activo)delete pgPend[e.id];else pgPend[e.id]=nuevo;pgMsg('');pgPintar();
+});
+$('pgFiltros').addEventListener('click',ev=>{const f=ev.target.closest('[data-f]');if(!f)return;pgFiltro=f.dataset.f;pgPintar()});
+$('pgRecom').addEventListener('click',()=>{if(pgOcupado)return;let n=0;pgDatos.forEach(e=>{if(e.recomendado&&!e.protegido&&pgOn(e)){pgPend[e.id]=false;n++}});if(!n)pgMsg('No hay programas recomendados activos.','#FFB020');else pgMsg('');pgPintar()});
+$('pgDescartar').addEventListener('click',()=>{if(pgOcupado)return;pgPend={};pgConf=false;$('pgAplicar').textContent='Aplicar cambios';pgPintar()});
+$('pgActualizar').addEventListener('click',pgCargar);
+$('pgAplicar').addEventListener('click',async()=>{
+ if(pgOcupado)return;const ids=Object.keys(pgPend);if(!ids.length)return;const b=$('pgAplicar');
+ if(!pgConf){pgConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(pgTimer);pgTimer=setTimeout(()=>{pgConf=false;b.textContent='Aplicar cambios'},4000);return}
+ pgConf=false;clearTimeout(pgTimer);pgOcupado=true;b.style.opacity='.5';b.textContent='Creando punto y aplicando…';
+ pgMsg('Creando el punto de restauración y aplicando los cambios. Puede tardar un minuto; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.inicio_aplicar(ids.map(id=>({id,activo:pgPend[id]})))}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ pgOcupado=false;b.style.opacity='1';b.textContent='Aplicar cambios';
+ if(r.mensaje&&!r.ok&&!r.aplicados&&!r.fallos){pgMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ pgPend={};await pgCargar();
+ pgMsg(r.ok?('Listo: '+r.aplicados+(r.aplicados===1?' cambio aplicado':' cambios aplicados')+'. Se creó un punto de restauración antes.'):('Se aplicaron '+(r.aplicados||0)+' cambios, pero hubo problemas: '+(r.fallos||[]).join('; ')),r.ok?'#34E07F':'#FFB020');
+ rpEstado();
+});
+let rdHecho=false,rdOcupado=false,rdDatos=[],rdPend={},rdFiltro='Todos',rdConf=false,rdTimer=null,rdInfoHw={};
+const RD_ICO={'Energía':'M13 2 L4 14 H11 L10 22 L20 9 H13 Z','Gaming':'M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1H8l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M8 11v3 M6.5 12.5h3','GPU':'M3 5h18v11H3z M8 20h8 M12 16v4','Sistema':'M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3z M4 7v10c0 1.7 3.6 3 8 3s8-1.3 8-3V7','Visual':'M12 3l9 5-9 5-9-5z M3 13l9 5 9-5'};
+const RD_RIESGO={1:['t1','RIESGO BAJO'],2:['t2','RIESGO MEDIO'],3:['t3','RIESGO ALTO']};
+function rdMsg(t,c){const e=$('rdMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+const rdOn=a=>(a.id in rdPend)?rdPend[a.id]:a.activo;
+async function rdCargar(){
+ if(rdOcupado)return;rdOcupado=true;rdMsg('');$('rdActualizar').style.opacity='.5';$('rdActualizar').textContent='Leyendo…';
+ let r;try{r=await pywebview.api.rendimiento_listar()}catch(x){r={ok:false,mensaje:String(x)}}
+ rdOcupado=false;$('rdActualizar').style.opacity='1';$('rdActualizar').textContent='Actualizar';
+ if(!r.ok){rdMsg('No se pudieron leer los ajustes: '+(r.mensaje||''),'#FF5C78');return}
+ rdHecho=true;rdDatos=r.ajustes;rdInfoHw={ssd:r.ssd,escritorio:r.escritorio};
+ const ids=new Set(rdDatos.map(a=>a.id));Object.keys(rdPend).forEach(k=>{if(!ids.has(k))delete rdPend[k]});
+ rdPintar();
+}
+function rdPintar(){
+ const rec=rdDatos.filter(a=>a.recomendado),recAp=rec.filter(a=>a.activo).length;
+ $('rdInfo').innerHTML='<b style="color:#F2F2F5">'+rec.length+' de '+rdDatos.length+' ajustes recomendados</b> ('+recAp+' ya aplicados). Disco de Windows: '+(rdInfoHw.ssd?'SSD':'no es SSD')+' · Equipo: '+(rdInfoHw.escritorio?'sobremesa':'portátil')+'.';
+ const n=Object.keys(rdPend).length;
+ $('rdPend').style.display=n?'flex':'none';$('rdPendN').textContent=n+(n===1?' cambio pendiente':' cambios pendientes');
+ document.querySelectorAll('#rdFiltros .fl').forEach(f=>f.classList.toggle('on',f.dataset.f===rdFiltro));
+ $('rdCuenta').textContent=rdDatos.filter(a=>a.activo).length+' / '+rdDatos.length+' ajustes aplicados';
+ const vis=rdDatos.filter(a=>rdFiltro==='Todos'||a.cat===rdFiltro);
+ $('rdGrid').innerHTML=vis.length?vis.map(a=>{
+  const on=rdOn(a),pend=(a.id in rdPend),rk=RD_RIESGO[a.riesgo]||RD_RIESGO[1];
+  return '<div class="gc'+(a.recomendado?' rc':'')+'"><div class="gh"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(RD_ICO[a.cat]||RD_ICO['Sistema'])+'"/></svg></div><div class="gt">'+esc(a.titulo)+'</div></div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;min-height:20px">'+(a.recomendado?'<span class="rp">RECOMENDADO</span>':'')+(a.reinicio?'<span class="rp" style="color:#FFB020;border-color:#FFB020">REQUIERE REINICIO</span>':'')+'</div>'
+  +'<div class="gd">'+esc(a.desc)+'</div>'+(a.nota?'<div class="gr">'+esc(a.nota)+'</div>':'')
+  +'<div class="gf"><span class="tag gw '+rk[0]+'">'+rk[1]+'</span><span class="tag gw t4">WIN '+esc(a.win)+'</span><div class="sw'+(on?' on':'')+(pend?' pend':'')+'" data-a="'+esc(a.id)+'" style="margin-left:auto"><b></b></div></div></div>'}).join('')
+  :'<div class="gd" style="grid-column:1/4">No hay ajustes en este filtro.</div>';
+}
+$('rdGrid').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b||rdOcupado)return;
+ const a=rdDatos.find(x=>x.id===b.dataset.a);if(!a)return;
+ const nuevo=!rdOn(a);if(nuevo===a.activo)delete rdPend[a.id];else rdPend[a.id]=nuevo;rdMsg('');rdPintar();
+});
+$('rdFiltros').addEventListener('click',ev=>{const f=ev.target.closest('[data-f]');if(!f)return;rdFiltro=f.dataset.f;rdPintar()});
+$('rdMarcar').addEventListener('click',()=>{if(rdOcupado)return;let n=0;rdDatos.forEach(a=>{if(a.recomendado&&!rdOn(a)){rdPend[a.id]=true;n++}});if(!n)rdMsg('Ya tienes aplicados todos los ajustes recomendados.','#FFB020');else rdMsg('');rdPintar()});
+$('rdDescartar').addEventListener('click',()=>{if(rdOcupado)return;rdPend={};rdConf=false;$('rdAplicar').textContent='Aplicar cambios';rdPintar()});
+$('rdActualizar').addEventListener('click',rdCargar);
+$('rdAplicar').addEventListener('click',async()=>{
+ if(rdOcupado)return;const ids=Object.keys(rdPend);if(!ids.length)return;const b=$('rdAplicar');
+ if(!rdConf){rdConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(rdTimer);rdTimer=setTimeout(()=>{rdConf=false;b.textContent='Aplicar cambios'},4000);return}
+ rdConf=false;clearTimeout(rdTimer);rdOcupado=true;b.style.opacity='.5';b.textContent='Creando punto y aplicando…';
+ rdMsg('Creando el punto de restauración y aplicando los cambios. Puede tardar un minuto; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.rendimiento_aplicar(ids.map(id=>({id,activo:rdPend[id]})))}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ rdOcupado=false;b.style.opacity='1';b.textContent='Aplicar cambios';
+ if(r.mensaje&&!r.ok&&!r.aplicados&&!r.fallos){rdMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ if(r.ok)rdDatos.forEach(a=>{if(a.id in rdPend)a.activo=rdPend[a.id]});rdPend={};rdPintar();rdCargar();
+ rdMsg(r.ok?('Listo: '+r.aplicados+(r.aplicados===1?' ajuste aplicado':' ajustes aplicados')+'. Se creó un punto de restauración antes.'+(r.reinicio?' Reinicia el PC para que los cambios de GPU surtan efecto.':'')):('Se aplicaron '+(r.aplicados||0)+' ajustes, pero hubo problemas: '+(r.fallos||[]).join('; ')),r.ok?'#34E07F':'#FFB020');
+ rpEstado();
+});
+let pvHecho=false,pvOcupado=false,pvDatos=[],pvPend={},pvFiltro='Todos',pvConf=false,pvTimer=null,pvEd='';
+const PV_ICO={'Telemetría':'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z','Anuncios':'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z','Búsqueda':'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M20 20l-4-4','Historial':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l3 2','Servicios':'M6 16V11a6 6 0 0 1 12 0v5l2 2H4z M10 21h4'};
+const PV_RIESGO={1:['t1','RIESGO BAJO'],2:['t2','RIESGO MEDIO'],3:['t3','RIESGO ALTO']};
+function pvMsg(t,c){const e=$('pvMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+const pvOn=a=>(a.id in pvPend)?pvPend[a.id]:a.activo;
+async function pvCargar(){
+ if(pvOcupado)return;pvOcupado=true;pvMsg('');$('pvActualizar').style.opacity='.5';$('pvActualizar').textContent='Leyendo…';
+ let r;try{r=await pywebview.api.privacidad_listar()}catch(x){r={ok:false,mensaje:String(x)}}
+ pvOcupado=false;$('pvActualizar').style.opacity='1';$('pvActualizar').textContent='Actualizar';
+ if(!r.ok){pvMsg('No se pudieron leer los ajustes: '+(r.mensaje||''),'#FF5C78');return}
+ pvHecho=true;pvDatos=r.ajustes;pvEd=r.edicion||'';
+ const ids=new Set(pvDatos.map(a=>a.id));Object.keys(pvPend).forEach(k=>{if(!ids.has(k))delete pvPend[k]});
+ pvPintar();
+}
+function pvPintar(){
+ const rec=pvDatos.filter(a=>a.recomendado),recAp=rec.filter(a=>a.activo).length;
+  $('pvInfo').innerHTML='<b style="color:#F2F2F5">'+rec.length+' de '+pvDatos.length+' ajustes recomendados</b> ('+recAp+' ya aplicados), sin quitar ninguna función de Windows.'+(pvEd?' Tu edición ('+esc(pvEd)+') no permite apagar la telemetría del todo, así que Nanix la deja en el mínimo permitido.':'');
+ const n=Object.keys(pvPend).length;
+ $('pvPend').style.display=n?'flex':'none';$('pvPendN').textContent=n+(n===1?' cambio pendiente':' cambios pendientes');
+ document.querySelectorAll('#pvFiltros .fl').forEach(f=>f.classList.toggle('on',f.dataset.f===pvFiltro));
+ $('pvCuenta').textContent=pvDatos.filter(a=>a.activo).length+' / '+pvDatos.length+' ajustes aplicados';
+ const vis=pvDatos.filter(a=>pvFiltro==='Todos'||a.cat===pvFiltro);
+ $('pvGrid').innerHTML=vis.length?vis.map(a=>{
+  const on=pvOn(a),pend=(a.id in pvPend),rk=PV_RIESGO[a.riesgo]||PV_RIESGO[1];
+  return '<div class="gc'+(a.recomendado?' rc':'')+'"><div class="gh"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(PV_ICO[a.cat]||PV_ICO['Servicios'])+'"/></svg></div><div class="gt">'+esc(a.titulo)+'</div></div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;min-height:20px">'+(a.recomendado?'<span class="rp">RECOMENDADO</span>':'')+(a.estricto?'<span class="rp" style="color:#B8B8C8;border-color:#5A4A52">ESTRICTO</span>':'')+'</div>'
+  +'<div class="gd">'+esc(a.desc)+'</div>'+(a.nota?'<div class="gr">'+esc(a.nota)+'</div>':'')
+  +'<div class="gf"><span class="tag gw '+rk[0]+'">'+rk[1]+'</span><span class="tag gw t4">WIN '+esc(a.win)+'</span><div class="sw'+(on?' on':'')+(pend?' pend':'')+'" data-a="'+esc(a.id)+'" style="margin-left:auto"><b></b></div></div></div>'}).join('')
+  :'<div class="gd" style="grid-column:1/4">No hay ajustes en este filtro.</div>';
+}
+$('pvGrid').addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-a]');if(!b||pvOcupado)return;
+ const a=pvDatos.find(x=>x.id===b.dataset.a);if(!a)return;
+ const nuevo=!pvOn(a);if(nuevo===a.activo)delete pvPend[a.id];else pvPend[a.id]=nuevo;pvMsg('');pvPintar();
+});
+$('pvFiltros').addEventListener('click',ev=>{const f=ev.target.closest('[data-f]');if(!f)return;pvFiltro=f.dataset.f;pvPintar()});
+$('pvMarcar').addEventListener('click',()=>{if(pvOcupado)return;let n=0;pvDatos.forEach(a=>{if(a.recomendado&&!pvOn(a)){pvPend[a.id]=true;n++}});if(!n)pvMsg('Ya tienes aplicados todos los ajustes recomendados.','#FFB020');else pvMsg('');pvPintar()});
+$('pvDescartar').addEventListener('click',()=>{if(pvOcupado)return;pvPend={};pvConf=false;$('pvAplicar').textContent='Aplicar cambios';pvPintar()});
+$('pvActualizar').addEventListener('click',pvCargar);
+$('pvAplicar').addEventListener('click',async()=>{
+ if(pvOcupado)return;const ids=Object.keys(pvPend);if(!ids.length)return;const b=$('pvAplicar');
+ if(!pvConf){pvConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(pvTimer);pvTimer=setTimeout(()=>{pvConf=false;b.textContent='Aplicar cambios'},4000);return}
+ pvConf=false;clearTimeout(pvTimer);pvOcupado=true;b.style.opacity='.5';b.textContent='Creando punto y aplicando…';
+ pvMsg('Creando el punto de restauración y aplicando los cambios. Puede tardar un minuto; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.privacidad_aplicar(ids.map(id=>({id,activo:pvPend[id]})))}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ pvOcupado=false;b.style.opacity='1';b.textContent='Aplicar cambios';
+ if(r.mensaje&&!r.ok&&!r.aplicados&&!r.fallos){pvMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ if(r.ok)pvDatos.forEach(a=>{if(a.id in pvPend)a.activo=pvPend[a.id]});pvPend={};pvPintar();pvCargar();
+ pvMsg(r.ok?('Listo: '+r.aplicados+(r.aplicados===1?' ajuste aplicado':' ajustes aplicados')+'. Se creó un punto de restauración antes.'+''):('Se aplicaron '+(r.aplicados||0)+' ajustes, pero hubo problemas: '+(r.fallos||[]).join('; ')),r.ok?'#34E07F':'#FFB020');
+ rpEstado();
+});
+let dbHecho=false,dbOcupado=false,dbDatos=[],dbSel=new Set(),dbFiltro='Todas',dbConf=false,dbTimer=null;
+const DB_ICO={'Juegos':'M6 8h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1H8l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z M8 11v3 M6.5 12.5h3','Microsoft':'M4 5h14v14H4z M8 9h6 M8 13h6','Terceros':'M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z'};
+function dbMsg(t,c){const e=$('dbMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+async function dbCargar(){
+ if(dbOcupado)return;dbOcupado=true;dbMsg('');$('dbActualizar').style.opacity='.5';$('dbActualizar').textContent='Leyendo…';
+ let r;try{r=await pywebview.api.debloat_listar()}catch(x){r={ok:false,mensaje:String(x)}}
+ dbOcupado=false;$('dbActualizar').style.opacity='1';$('dbActualizar').textContent='Actualizar lista';
+ if(!r.ok){dbMsg('No se pudo leer la lista: '+(r.mensaje||''),'#FF5C78');return}
+ dbHecho=true;dbDatos=r.apps;const ids=new Set(dbDatos.map(a=>a.id));dbSel=new Set([...dbSel].filter(i=>ids.has(i)));dbPintar();
+}
+function dbPintar(){
+ const sel=dbDatos.filter(a=>dbSel.has(a.id)),conocidos=sel.filter(a=>a.tam),libre=conocidos.reduce((x,a)=>x+a.tam,0),desc=sel.length>conocidos.length;
+ const liberar=libre?(' · liberarías '+(desc?'al menos ':'unos ')+tam(libre)):'';
+ const rec=dbDatos.filter(a=>a.recomendado).length;
+ $('dbInfo').innerHTML=dbDatos.length?'<b style="color:#F2F2F5">'+sel.length+' de '+dbDatos.length+' apps seleccionadas'+liberar+'.</b> Las que traen más riesgo nunca vienen marcadas. Casi todas se pueden reinstalar desde la Microsoft Store.':'No se ha encontrado ninguna de las apps de la lista. Tu Windows ya está limpio.';
+ $('dbResumen').innerHTML='<b>'+sel.length+(sel.length===1?' app seleccionada':' apps seleccionadas')+'</b>'+liberar;
+ const txt='Desinstalar seleccionadas ('+sel.length+')';[$('dbDes1'),$('dbDes2')].forEach(b=>{if(!dbConf)b.textContent=txt;b.style.opacity=sel.length?'1':'.5'});
+ $('dbMarcar').style.opacity=rec?'1':'.5';
+ $('dbCuenta').textContent=sel.length+' seleccionadas de '+dbDatos.length;
+ document.querySelectorAll('#dbFiltros .fl').forEach(f=>f.classList.toggle('on',f.dataset.f===dbFiltro));
+ const vis=dbDatos.filter(a=>dbFiltro==='Todas'||(dbFiltro==='Juegos'&&a.cat==='Juegos')||(dbFiltro==='Microsoft'&&a.editor==='Microsoft')||(dbFiltro==='Terceros'&&a.editor==='Terceros'));
+ $('dbGrid').innerHTML=vis.length?vis.map(a=>{
+  const on=dbSel.has(a.id),rk=RD_RIESGO[a.riesgo]||RD_RIESGO[1];
+  return '<div class="gc'+(a.recomendado?' rc':'')+'"><div class="gh"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(DB_ICO[a.cat]||DB_ICO['Microsoft'])+'"/></svg></div><div class="gt">'+esc(a.titulo)+'<div style="font-size:11.5px;font-weight:400;color:#B8B8C8;margin-top:2px">'+esc(a.editor)+' · '+(a.tam?tam(a.tam):'tamaño no disponible')+'</div></div></div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;min-height:20px">'+(a.recomendado?'<span class="rp">RECOMENDADA</span>':'<span class="rp" style="color:#B8B8C8;border-color:#5A4A52">OPCIONAL</span>')+'</div>'
+  +'<div class="gd">'+esc(a.desc)+'</div><div class="gr">'+esc(a.nota)+'</div>'
+  +'<div class="gf"><span class="tag gw '+rk[0]+'">'+rk[1]+'</span><span class="tag gw t4">REINSTALABLE</span><div class="cb'+(on?' on':'')+'" data-a="'+esc(a.id)+'" style="margin-left:auto"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#050507" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4 10-10"/></svg></div></div></div>'}).join('')
+  :'<div class="gd" style="grid-column:1/4">'+(dbDatos.length?'No hay apps en este filtro.':'No se ha encontrado ninguna app de la lista: tu Windows ya está limpio.')+'</div>';
+}
+$('dbGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||dbOcupado)return;const i=b.dataset.a;if(dbSel.has(i))dbSel.delete(i);else dbSel.add(i);dbMsg('');dbPintar()});
+$('dbFiltros').addEventListener('click',ev=>{const f=ev.target.closest('[data-f]');if(!f)return;dbFiltro=f.dataset.f;dbPintar()});
+$('dbMarcar').addEventListener('click',()=>{if(dbOcupado)return;dbDatos.forEach(a=>{if(a.recomendado)dbSel.add(a.id)});dbMsg('');dbPintar()});
+$('dbNinguna').addEventListener('click',()=>{if(dbOcupado)return;dbSel.clear();dbConf=false;dbPintar()});
+$('dbActualizar').addEventListener('click',dbCargar);
+async function dbDesinstalar(){
+ if(dbOcupado)return;const ids=[...dbSel];if(!ids.length)return;const bs=[$('dbDes1'),$('dbDes2')];
+ if(!dbConf){dbConf=true;bs.forEach(b=>b.textContent='Pulsa otra vez para confirmar');clearTimeout(dbTimer);dbTimer=setTimeout(()=>{dbConf=false;dbPintar()},4000);return}
+ dbConf=false;clearTimeout(dbTimer);dbOcupado=true;bs.forEach(b=>{b.style.opacity='.5';b.textContent='Creando punto y desinstalando…'});
+ dbMsg('Creando el punto de restauración y desinstalando. Puede tardar unos minutos; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.debloat_aplicar(ids)}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ dbOcupado=false;
+ if(r.mensaje&&!r.ok&&!r.aplicados&&!r.fallos){dbPintar();dbMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ dbSel.clear();await dbCargar();
+ dbMsg(r.ok?('Listo: '+r.aplicados+(r.aplicados===1?' app desinstalada':' apps desinstaladas')+'. Se creó un punto de restauración antes. Si necesitas alguna, búscala en la Microsoft Store.'):('Se desinstalaron '+(r.aplicados||0)+' apps, pero hubo problemas: '+(r.fallos||[]).join('; ')),r.ok?'#34E07F':'#FFB020');
+ rpEstado();
+}
+$('dbDes1').addEventListener('click',dbDesinstalar);$('dbDes2').addEventListener('click',dbDesinstalar);
+let rnHecho=false,rnOcupado=false,rnMidiendo=false,rnDatos=[],rnPend={},rnDnsAct=null,rnDnsPend=null,rnDnsOpc={},rnConf=false,rnTimer=null;
+const RN_ICO={'Latencia':'M13 2 L4 14 H11 L10 22 L20 9 H13 Z','Adaptador':'M9 3v6 M15 3v6 M6 9h12v3a6 6 0 0 1-12 0z M12 18v3','Descargas':'M12 3v12 M7 10l5 5 5-5 M4 20h16'};
+function rnMsg(t,c){const e=$('rnMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+const rnOn=a=>(a.id in rnPend)?rnPend[a.id]:a.activo;
+async function rnCargar(){
+ if(rnOcupado)return;rnOcupado=true;rnMsg('');$('rnActualizar').style.opacity='.5';$('rnActualizar').textContent='Leyendo…';
+ let r;try{r=await pywebview.api.red_estado()}catch(x){r={ok:false,mensaje:String(x)}}
+ rnOcupado=false;$('rnActualizar').style.opacity='1';$('rnActualizar').textContent='Actualizar';
+ if(!r.ok){rnMsg('No se pudo leer la red: '+(r.mensaje||''),'#FF5C78');return}
+ rnHecho=true;rnDatos=r.ajustes;rnDnsOpc=r.dns_opciones||{};rnDnsAct=r.dns?r.dns.opcion:null;
+ if(rnDnsPend===rnDnsAct)rnDnsPend=null;
+ if(r.adaptador){$('rnCon').textContent=r.adaptador.tipo;$('rnConSub').textContent=[r.adaptador.vel,r.adaptador.desc].filter(Boolean).join(' · ')}else{$('rnCon').textContent='Sin red';$('rnConSub').textContent='no se detecta conexión'}
+ const ids=new Set(rnDatos.map(a=>a.id));Object.keys(rnPend).forEach(k=>{if(!ids.has(k))delete rnPend[k]});
+ rnPintar();
+}
+function rnPintar(){
+ const rec=rnDatos.filter(a=>a.recomendado),recAp=rec.filter(a=>a.activo).length;
+ $('rnInfo').innerHTML='<b style="color:#F2F2F5">'+rec.length+' de '+rnDatos.length+' ajustes recomendados</b> ('+recAp+' ya aplicados). Se mide la conexión por la que sale tu tráfico a Internet.';
+ const n=Object.keys(rnPend).length+((rnDnsPend&&rnDnsPend!==rnDnsAct)?1:0);
+ $('rnPend').style.display=n?'flex':'none';$('rnPendN').textContent=n+(n===1?' cambio pendiente':' cambios pendientes');
+ const sel=rnDnsPend||rnDnsAct;
+ $('rnDns').innerHTML='<span class="lab" style="margin-right:6px">SERVIDOR DNS</span>'+Object.keys(rnDnsOpc).map(k=>'<div class="fl'+(k===sel?' on':'')+'" data-d="'+esc(k)+'"'+((k===rnDnsPend)?' style="outline:2px solid #FFB020;outline-offset:2px"':'')+'>'+esc(rnDnsOpc[k])+(k==='cloudflare'?' · 1.1.1.1':k==='google'?' · 8.8.8.8':k==='quad9'?' · 9.9.9.9':'')+'</div>').join('');
+ $('rnDnsTxt').textContent=rnDnsAct==='otro'?'Ahora usas un DNS personalizado que Nanix no ha puesto. Si eliges una opción, se guarda el actual para poder volver.':'Es el servidor al que tu PC pregunta para abrir webs. Siempre puedes volver a Automático.';
+ $('rnGrid').innerHTML=rnDatos.length?rnDatos.map(a=>{
+  const on=rnOn(a),pend=(a.id in rnPend),rk=RD_RIESGO[a.riesgo]||RD_RIESGO[1];
+  return '<div class="gc'+(a.recomendado?' rc':'')+'"><div class="gh"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+(RN_ICO[a.cat]||RN_ICO['Latencia'])+'"/></svg></div><div class="gt">'+esc(a.titulo)+'</div></div>'
+  +'<div style="display:flex;gap:6px;flex-wrap:wrap;min-height:20px">'+(a.recomendado?'<span class="rp">RECOMENDADO</span>':'')+'</div>'
+  +'<div class="gd">'+esc(a.desc)+'</div>'+(a.nota?'<div class="gr">'+esc(a.nota)+'</div>':'')
+  +'<div class="gf"><span class="tag gw '+rk[0]+'">'+rk[1]+'</span><span class="tag gw t4">WIN '+esc(a.win)+'</span><div class="sw'+(on?' on':'')+(pend?' pend':'')+'" data-a="'+esc(a.id)+'" style="margin-left:auto"><b></b></div></div></div>'}).join(''):'';
+}
+$('rnGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(!b||rnOcupado)return;const a=rnDatos.find(x=>x.id===b.dataset.a);if(!a)return;const nuevo=!rnOn(a);if(nuevo===a.activo)delete rnPend[a.id];else rnPend[a.id]=nuevo;rnMsg('');rnPintar()});
+$('rnDns').addEventListener('click',ev=>{const f=ev.target.closest('[data-d]');if(!f||rnOcupado)return;const k=f.dataset.d;rnDnsPend=(k===rnDnsAct)?null:k;rnMsg('');rnPintar()});
+$('rnMarcar').addEventListener('click',()=>{if(rnOcupado)return;let n=0;rnDatos.forEach(a=>{if(a.recomendado&&!rnOn(a)){rnPend[a.id]=true;n++}});if(!n)rnMsg('Ya tienes aplicados todos los ajustes recomendados.','#FFB020');else rnMsg('');rnPintar()});
+$('rnDescartar').addEventListener('click',()=>{if(rnOcupado)return;rnPend={};rnDnsPend=null;rnConf=false;$('rnAplicar').textContent='Aplicar cambios';rnPintar()});
+$('rnActualizar').addEventListener('click',rnCargar);
+let rnRenConf=false;
+$('rnRenovar').addEventListener('click',async()=>{
+ if(rnOcupado||rnMidiendo)return;const b=$('rnRenovar');
+ if(!rnRenConf){rnRenConf=true;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{if(rnRenConf){rnRenConf=false;b.textContent='Renovar IP y limpiar DNS'}},4000);return}
+ rnRenConf=false;rnOcupado=true;b.style.opacity='.5';b.textContent='Renovando…';
+ let r;try{r=await pywebview.api.red_renovar()}catch(x){r={ok:false,mensaje:String(x)}}
+ rnOcupado=false;b.style.opacity='1';b.textContent='Renovar IP y limpiar DNS';
+ if(r.ok)rnMsg('Listo: caché DNS limpiada e IP renovada. Puede que la conexión se corte un instante.','#3DDC84');else rnMsg('No se pudo: '+(r.mensaje||''),'#FF5C78');
+});
+$('rnMedir').addEventListener('click',async()=>{
+ if(rnMidiendo)return;rnMidiendo=true;const b=$('rnMedir');b.style.opacity='.5';b.textContent='Midiendo… (unos 10 s)';
+ let r;try{r=await pywebview.api.red_medir()}catch(x){r={ok:false,mensaje:String(x)}}
+ rnMidiendo=false;b.style.opacity='1';b.textContent='Medir latencia';
+ if(!r.ok){rnMsg(r.mensaje||'No se pudo medir.','#FF5C78');return}
+ rnMsg('');$('rnPing').textContent=r.ping+' ms';$('rnPing').style.color=r.ping<30?'#34E07F':(r.ping<80?'#FFB020':'#FF5C78');
+ $('rnJit').textContent=r.jitter+' ms';$('rnLoss').textContent=r.perdida+' %';$('rnLoss').style.color=r.perdida?'#FF5C78':'#F2F2F5';$('rnMedSub').textContent='en la última medición';
+});
+$('rnAplicar').addEventListener('click',async()=>{
+ if(rnOcupado)return;const ids=Object.keys(rnPend),dns=(rnDnsPend&&rnDnsPend!==rnDnsAct)?rnDnsPend:'';if(!ids.length&&!dns)return;const b=$('rnAplicar');
+ if(!rnConf){rnConf=true;b.textContent='Pulsa otra vez para confirmar';clearTimeout(rnTimer);rnTimer=setTimeout(()=>{rnConf=false;b.textContent='Aplicar cambios'},4000);return}
+ rnConf=false;clearTimeout(rnTimer);rnOcupado=true;b.style.opacity='.5';b.textContent='Creando punto y aplicando…';
+ rnMsg('Creando el punto de restauración y aplicando los cambios. Puede tardar un minuto; no cierres Nanix.','#C8C8D6');
+ let r;try{r=await pywebview.api.red_aplicar(ids.map(id=>({id,activo:rnPend[id]})),dns)}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ rnOcupado=false;b.style.opacity='1';b.textContent='Aplicar cambios';
+ if(r.mensaje&&!r.ok&&!r.aplicados&&!r.fallos){rnMsg(r.mensaje,'#FF5C78');rpEstado();return}
+ if(r.ok){rnDatos.forEach(a=>{if(a.id in rnPend)a.activo=rnPend[a.id]});if(dns)rnDnsAct=dns}rnPend={};rnDnsPend=null;rnPintar();rnCargar();
+ rnMsg(r.ok?('Listo: '+r.aplicados+(r.aplicados===1?' cambio aplicado':' cambios aplicados')+'. Se creó un punto de restauración antes.'):('Se aplicaron '+(r.aplicados||0)+' cambios, pero hubo problemas: '+(r.fallos||[]).join('; ')),r.ok?'#34E07F':'#FFB020');
+ rpEstado();
+});
+const GB_PUNTOS="-84:-148.2,-127.1,-105.9,-84.7,-63.5,-42.4,-21.2,0,21.2,42.4,63.5,84.7,105.9,127.1,148.2,169.4;-81.8:-140.9,-125.2,-109.6,-93.9,-78.3,-47,-31.3,-15.7,0,15.7,31.3,47,62.6,78.3,93.9,109.6,125.2,140.9,156.5;-79.6:-138,-126,-114,-102,-90,-78,-18,-6,6,18,30,42,54,66,78,90,102,114,126,138,150;-77.4:-155,-145,-135,-125,-115,-105,-95,-85,-75,-25,-15,-5,5,15,25,35,45,55,65,75,85,95,105,115,125,135,145,155;-75.2:-141.4,-132.9,-124.3,-115.7,-107.1,-98.6,-90,-81.4,-72.9,-64.3,-12.9,-4.3,4.3,12.9,21.4,30,38.6,47.1,55.7,64.3,72.9,81.4,90,98.6,107.1,115.7,124.3,132.9,141.4,150,158.6;-73:-101.2,-63.7,-11.2,-3.7,3.8,11.3,18.8,26.3,33.8,41.3,48.8,56.3,63.8,71.3,78.8,86.3,93.8,101.3,108.8,116.3,123.8,131.3,138.8,146.3,153.8,161.3,168.8;-70.8:-70,-63.3,10,16.7,23.3,30,36.7,43.3,50,56.7,63.3,76.7,83.3,90,96.7,103.3,110,116.7,123.3,130,136.7,143.3,150,156.7,163.3;-68.6:45,51,57,63,69,81,87,93,99,105,111,117,123,129,135,141,147;-66.4:51.8,111.8,133.6;-64.2:-60.8;-53.2:-71.6;-51:-73.4,-69.9;-48.8:-75,-71.7,-68.3;-46.6:-75.5,-72.3,-69.1,168.8;-44.4:-73.8,-70.8,-67.7,169.2;-42.2:-71.4,-68.4,-65.5,145.8,172.6;-40:-72,-69.1,-66.2,-63.4,175.7;-37.8:-72.6,-69.8,-67,-64.2,-61.4,-58.6,142.3,145.1,147.9,175.8;-35.6:-70.4,-67.7,-65,-62.3,-59.5,140.8,143.5,146.2,148.9;-33.4:-70.9,-68.3,-65.7,-63.1,-60.4,-57.8,-55.2,18.4,21,23.6,26.3,115.6,118.2,120.9,123.5,136.6,139.3,141.9,144.5,147.2,149.8;-31.2:-70.7,-68.1,-65.6,-63,-60.4,-57.9,-55.3,-52.7,19.3,21.9,24.4,27,29.6,117,119.6,122.1,124.7,127.3,129.9,132.4,135,137.6,140.1,142.7,145.3,147.9,150.4,153;-29:-70.5,-68,-65.5,-62.9,-60.4,-57.9,-55.4,-52.9,-50.3,17.6,20.1,22.7,25.2,27.7,30.2,115.8,118.3,120.8,123.4,125.9,128.4,130.9,133.4,135.9,138.5,141,143.5,146,148.5,151;-26.8:-70.3,-67.8,-65.3,-62.9,-60.4,-57.9,-55.5,-53,-50.5,16,18.5,21,23.4,25.9,28.4,30.8,114.7,117.1,119.6,122.1,124.5,127,129.5,131.9,134.4,136.8,139.3,141.8,144.2,146.7,149.2,151.6;-24.6:-70.1,-67.7,-65.2,-62.8,-60.4,-58,-55.6,-53.2,-50.7,-48.3,16.9,19.3,21.7,24.2,26.6,29,31.4,33.8,45.9,116,118.4,120.8,123.2,125.6,128.1,130.5,132.9,135.3,137.7,140.1,142.6,145,147.4,149.8;-22.4:-69.1,-66.8,-64.4,-62,-59.6,-57.2,-54.8,-52.5,-50.1,-47.7,-45.3,-42.9,16.7,19.1,21.5,23.8,26.2,28.6,31,33.4,45.3,47.7,114.4,116.8,119.2,121.6,124,126.4,128.7,131.1,133.5,135.9,138.3,140.7,143,145.4,147.8,150.2;-20.2:-69,-66.6,-64.3,-61.9,-59.6,-57.3,-54.9,-52.6,-50.3,-47.9,-45.6,-43.2,-40.9,15.2,17.5,19.9,22.2,24.5,26.9,29.2,31.6,33.9,45.6,47.9,120.4,122.7,125.1,127.4,129.7,132.1,134.4,136.8,139.1,141.4,143.8,146.1,148.4;-18:-70.4,-68.1,-65.8,-63.5,-61.2,-58.8,-56.5,-54.2,-51.9,-49.6,-47.3,-45,-42.7,-40.4,12.7,15,17.3,19.6,21.9,24.2,26.5,28.8,31.2,33.5,35.8,45,47.3,123.5,125.8,128.1,130.4,132.7,135,137.3,139.6,141.9,144.2;-15.8:-73.4,-71.1,-68.8,-66.5,-64.2,-61.9,-59.6,-57.3,-55,-52.7,-50.4,-48.2,-45.9,-43.6,-41.3,-39,13.8,16.1,18.3,20.6,22.9,25.2,27.5,29.8,32.1,34.4,36.7,39,45.9,48.2,126.1,128.4,130.7,133,135.3,142.2,144.5;-13.6:-74.7,-72.5,-70.2,-67.9,-65.7,-63.4,-61.1,-58.9,-56.6,-54.3,-52.1,-49.8,-47.5,-45.3,-43,-40.8,13.6,15.8,18.1,20.4,22.6,24.9,27.2,29.4,31.7,34,36.2,38.5,49.8,131.3,133.6,135.8,142.6;-11.4:-75.4,-73.1,-70.9,-68.6,-66.4,-64.1,-61.9,-59.6,-57.4,-55.1,-52.9,-50.6,-48.4,-46.1,-43.9,-41.6,-39.4,14.6,16.9,19.1,21.4,23.6,25.9,28.1,30.4,32.6,34.9,37.1,39.4;-9.2:-76.7,-74.4,-72.2,-70,-67.8,-65.6,-63.3,-61.1,-58.9,-56.7,-54.4,-52.2,-50,-47.8,-45.6,-43.3,-41.1,-38.9,-36.7,14.4,16.7,18.9,21.1,23.3,25.6,27.8,30,32.2,34.4,36.7,38.9,125.6,147.8,161.1;-7:-78.9,-76.7,-74.4,-72.2,-70,-67.8,-65.6,-63.3,-61.1,-58.9,-56.7,-54.4,-52.2,-50,-47.8,-45.6,-43.3,-41.1,-38.9,-36.7,14.4,16.7,18.9,21.1,23.3,25.6,27.8,30,32.2,34.4,36.7,38.9,107.8,110,112.2,138.9,141.1,143.3,145.6;-4.8:-79.5,-77.3,-75.1,-72.9,-70.7,-68.5,-66.3,-64,-61.8,-59.6,-57.4,-55.2,-53,-50.8,-48.6,-46.4,-44.2,-42,-39.8,-37.5,13.3,15.5,17.7,19.9,22.1,24.3,26.5,28.7,30.9,33.1,35.3,37.5,103.8,136.9,139.1,141.3,143.6;-2.6:-79.5,-77.3,-75.1,-72.9,-70.7,-68.5,-66.3,-64,-61.8,-59.6,-57.4,-55.2,-53,-50.8,-48.6,-46.4,-44.2,11,13.3,15.5,17.7,19.9,22.1,24.3,26.5,28.7,30.9,33.1,35.3,37.5,39.8,101.6,103.8,110.4,112.6,114.8,119.3,121.5,136.9,139.1;-0.4:-80.1,-77.9,-75.7,-73.5,-71.3,-69.1,-67,-64.8,-62.6,-60.4,-58.2,-56,-53.8,-51.6,-49.4,9.9,12.1,14.3,16.5,18.7,20.9,23,25.2,27.4,29.6,31.8,34,36.2,38.4,40.6,99.9,102.1,110.9,113,115.2,117.4;1.8:-77.9,-75.7,-73.5,-71.3,-69.1,-67,-64.8,-62.6,-60.4,-58.2,-56,-53.8,-51.6,9.9,12.1,14.3,16.5,18.7,20.9,23,25.2,27.4,29.6,31.8,34,36.2,38.4,40.6,42.8,45,99.9,113,115.2,117.4;4:-77.3,-75.1,-72.9,-70.7,-68.5,-66.3,-64,-61.8,-59.6,-57.4,-55.2,-53,11,13.3,15.5,17.7,19.9,22.1,24.3,26.5,28.7,30.9,33.1,35.3,37.5,39.8,42,44.2,46.4,97.2,101.6,114.8,117.1;6.2:-77.3,-75.1,-72.9,-70.7,-68.5,-66.3,-64,-61.8,-59.6,-57.4,-8.8,-6.6,-4.4,-2.2,0,2.2,4.4,6.6,8.8,11,13.3,15.5,17.7,19.9,22.1,24.3,26.5,28.7,30.9,33.1,35.3,37.5,39.8,42,44.2,46.4,48.6,101.6,117.1;8.4:-83.3,-81.1,-76.7,-74.4,-72.2,-70,-67.8,-65.6,-63.3,-61.1,-12.2,-10,-7.8,-5.6,-3.3,-1.1,1.1,3.3,5.6,7.8,10,12.2,14.4,16.7,18.9,21.1,23.3,25.6,27.8,30,32.2,34.4,36.7,38.9,41.1,43.3,45.6,47.8,50,81.1,98.9,123.3,125.6;10.6:-85,-73.8,-69.3,-62.6,-13.4,-11.2,-8.9,-6.7,-4.5,-2.2,0,2.2,4.5,6.7,8.9,11.2,13.4,15.7,17.9,20.1,22.4,24.6,26.8,29.1,31.3,33.5,35.8,38,40.2,42.5,47,49.2,76,78.3,105.1,107.3,123;12.8:-86.6,-84.4,-14.6,-12.4,-10.1,-7.9,-5.6,-3.4,-1.1,1.1,3.4,5.6,7.9,10.1,12.4,14.6,16.9,19.1,21.4,23.6,25.9,28.1,30.4,32.6,34.9,37.1,39.4,41.6,43.9,75.4,77.6,79.9,102.4,104.6,106.9,109.1;15:-92.3,-90,-87.7,-85.4,-83.2,-17.1,-14.8,-12.5,-10.3,-8,-5.7,-3.4,-1.1,1.1,3.4,5.7,8,10.3,12.5,14.8,17.1,19.4,21.6,23.9,26.2,28.5,30.8,33,35.3,37.6,39.9,44.4,46.7,49,76.3,78.6,99.1,101.4,103.7,105.9,108.2;17.2:-100.4,-98.1,-95.8,-93.5,-91.2,-88.8,-15,-12.7,-10.4,-8.1,-5.8,-3.5,-1.2,1.2,3.5,5.8,8.1,10.4,12.7,15,17.3,19.6,21.9,24.2,26.5,28.8,31.2,33.5,35.8,38.1,42.7,45,47.3,49.6,51.9,54.2,75,77.3,79.6,81.9,95.8,98.1,100.4,102.7,105,121.2;19.4:-155.5,-104,-101.7,-99.4,-97,-90,-87.7,-71.3,-15.2,-12.9,-10.5,-8.2,-5.8,-3.5,-1.2,1.2,3.5,5.8,8.2,10.5,12.9,15.2,17.5,19.9,22.2,24.5,26.9,29.2,31.6,33.9,36.2,43.2,45.6,47.9,50.3,52.6,54.9,57.3,73.6,76,78.3,80.6,83,94.7,97,99.4,101.7,104,108.7;21.6:-105.4,-103,-100.7,-98.3,-79.3,-15.4,-13,-10.7,-8.3,-5.9,-3.6,-1.2,1.2,3.6,5.9,8.3,10.7,13,15.4,17.8,20.1,22.5,24.9,27.2,29.6,32,34.3,36.7,41.4,43.8,46.2,48.6,50.9,53.3,55.7,58,69.9,72.2,74.6,77,79.3,81.7,84.1,86.4,93.6,95.9,98.3,100.7,103,105.4,107.8,110.1;23.8:-106.8,-104.4,-102,-99.6,-15.6,-13.2,-10.8,-8.4,-6,-3.6,-1.2,1.2,3.6,6,8.4,10.8,13.2,15.6,18,20.4,22.8,25.2,27.6,30,32.4,34.8,39.6,42,44.4,46.8,49.2,51.6,54,56.4,68.4,70.8,73.2,75.6,78,80.4,82.8,85.2,87.6,90,92.4,94.8,97.2,99.6,102,104.4,106.8,109.2,111.6,114,116.4,121.2;26:-107.8,-105.3,-102.9,-100.4,-98,-80.8,-12.2,-9.8,-7.3,-4.9,-2.4,0,2.4,4.9,7.3,9.8,12.2,14.7,17.1,19.6,22,24.5,26.9,29.4,31.8,36.7,39.2,41.6,44.1,46.5,49,56.3,58.8,61.2,63.7,66.1,68.6,71,73.5,75.9,78.4,80.8,83.3,85.7,88.2,90.6,93.1,95.5,98,100.4,102.9,105.3,107.8,110.2,112.7,115.1,117.6;28.2:-113.7,-111.2,-108.7,-106.2,-103.7,-101.2,-98.7,-81.2,-11.2,-8.7,-6.2,-3.7,-1.2,1.3,3.8,6.3,8.8,11.3,13.8,16.3,18.8,21.3,23.8,26.3,28.8,31.3,33.8,36.3,38.8,41.3,43.8,46.3,53.8,56.3,58.8,61.3,63.8,66.3,68.8,71.3,73.8,76.3,78.8,81.3,83.8,86.3,88.8,91.3,93.8,96.3,98.8,101.3,103.8,106.3,108.8,111.3,113.8,116.3,118.8,121.3;30.4:-114.9,-112.3,-109.8,-107.2,-104.7,-102.1,-99.6,-97,-94.5,-91.9,-89.4,-86.8,-84.3,-81.7,-7.7,-5.1,-2.6,0,2.6,5.1,7.7,10.2,12.8,15.3,17.9,20.4,23,25.5,28.1,30.6,33.2,35.7,38.3,40.9,43.4,46,48.5,51.1,53.6,56.2,58.7,61.3,63.8,66.4,68.9,71.5,74,76.6,79.1,81.7,84.3,86.8,89.4,91.9,94.5,97,99.6,102.1,104.7,107.2,109.8,112.3,114.9,117.4,120;32.6:-116.1,-113.5,-110.9,-108.3,-105.7,-103,-100.4,-97.8,-95.2,-92.6,-90,-87.4,-84.8,-82.2,-9.1,-6.5,-3.9,-1.3,1.3,3.9,6.5,9.1,11.7,22.2,35.2,37.8,40.4,43,45.7,48.3,50.9,53.5,56.1,58.7,61.3,63.9,66.5,69.1,71.7,74.3,77,79.6,82.2,84.8,87.4,90,92.6,95.2,97.8,100.4,103,105.7,108.3,110.9,113.5,116.1,118.7,131.7;34.8:-119.6,-116.9,-114.2,-111.5,-108.8,-106.1,-103.4,-100.7,-98.1,-95.4,-92.7,-90,-87.3,-84.6,-81.9,-79.3,-76.6,-4,-1.3,1.3,4,6.7,9.4,36.3,39,41.6,44.3,47,49.7,52.4,55.1,57.8,60.4,63.1,65.8,68.5,71.2,73.9,76.6,79.3,81.9,84.6,87.3,90,92.7,95.4,98.1,100.7,103.4,106.1,108.8,111.5,114.2,116.9,127.6,133,135.7,138.4;37:-120.9,-118.2,-115.4,-112.7,-109.9,-107.2,-104.4,-101.7,-98.9,-96.2,-93.4,-90.7,-87.9,-85.2,-82.4,-79.7,-76.9,-8.2,-5.5,-2.7,11,22,27.5,30.2,33,35.7,38.5,41.2,44,46.7,49.5,55,57.7,60.5,63.2,66,68.7,71.5,74.2,76.9,79.7,82.4,85.2,87.9,90.7,93.4,96.2,98.9,101.7,104.4,107.2,109.9,112.7,115.4,118.2,120.9,129.2,140.2;39.2:-121.9,-119.1,-116.2,-113.4,-110.6,-107.7,-104.9,-102,-99.2,-96.4,-93.5,-90.7,-87.9,-85,-82.2,-79.4,-76.5,-8.5,-5.7,-2.8,8.5,17,22.7,28.3,31.2,34,36.9,39.7,42.5,45.4,48.2,53.9,56.7,59.5,62.4,65.2,68,70.9,73.7,76.5,79.4,82.2,85,87.9,90.7,93.5,96.4,99.2,102,104.9,107.7,110.6,113.4,116.2,121.9,141.7;41.4:-122.9,-120,-117.1,-114.1,-111.2,-108.3,-105.4,-102.4,-99.5,-96.6,-93.7,-90.7,-87.8,-84.9,-82,-79,-76.1,-73.2,-8.8,-5.9,-2.9,0,14.6,20.5,23.4,26.3,32.2,35.1,43.9,46.8,55.6,58.5,61.5,64.4,67.3,70.2,73.2,76.1,79,82,84.9,87.8,90.7,93.7,96.6,99.5,102.4,105.4,108.3,111.2,114.1,117.1,120,122.9,125.9,128.8;43.6:-124,-121,-118,-115,-111.9,-108.9,-105.9,-102.9,-99.8,-96.8,-93.8,-90.8,-87.7,-84.7,-81.7,-78.7,-75.6,-72.6,0,3,6.1,12.1,18.2,21.2,24.2,27.2,42.4,45.4,51.4,54.5,57.5,60.5,63.5,66.6,69.6,72.6,75.6,78.7,81.7,84.7,87.7,90.8,93.8,96.8,99.8,102.9,105.9,108.9,111.9,115,118,121,124,127.1,130.1,133.1,142.2,145.2;45.8:-121.6,-118.4,-115.3,-112.1,-108.9,-105.8,-102.6,-99.5,-96.3,-93.2,-90,-86.8,-83.7,-80.5,-77.4,-74.2,-71.1,-67.9,-64.7,-61.6,1.6,4.7,7.9,11.1,14.2,17.4,20.5,23.7,26.8,30,39.5,42.6,45.8,55.3,58.4,61.6,64.7,67.9,71.1,74.2,77.4,80.5,83.7,86.8,90,93.2,96.3,99.5,102.6,105.8,108.9,112.1,115.3,118.4,121.6,124.7,127.9,131.1,134.2,137.4;48:-122.2,-118.9,-115.6,-112.3,-109,-105.7,-102.4,-99.1,-95.8,-92.5,-89.2,-85.9,-82.6,-79.3,-76,-72.7,-66.1,-56.1,-3.3,0,3.3,6.6,9.9,13.2,16.5,19.8,23.1,26.4,29.7,33,36.3,39.6,42.9,46.2,49.5,52.8,56.1,59.4,62.8,66.1,69.4,72.7,76,79.3,82.6,85.9,89.2,92.5,95.8,99.1,102.4,105.7,109,112.3,115.6,118.9,122.2,125.5,128.8,132.1,135.4,138.7,142;50.2:-126.9,-123.4,-120,-116.6,-113.1,-109.7,-106.3,-102.9,-99.4,-96,-92.6,-89.1,-85.7,-82.3,-78.9,-75.4,-72,-68.6,-61.7,3.4,6.9,10.3,13.7,17.1,20.6,24,27.4,30.9,34.3,37.7,41.1,44.6,48,51.4,54.9,58.3,61.7,65.1,68.6,72,75.4,78.9,82.3,85.7,89.1,92.6,96,99.4,102.9,106.3,109.7,113.1,116.6,120,123.4,126.9,130.3,133.7,137.1;52.4:-127.8,-124.2,-120.6,-117,-113.4,-109.8,-106.2,-102.6,-99,-95.4,-91.8,-88.2,-84.6,-77.4,-73.8,-70.2,-66.6,-63,-59.4,-55.8,-9,-1.8,5.4,9,12.6,16.2,19.8,23.4,27,30.6,34.2,37.8,41.4,45,48.6,52.2,55.8,59.4,63,66.6,70.2,73.8,77.4,81,84.6,88.2,91.8,95.4,99,102.6,106.2,109.8,113.4,117,120.6,124.2,127.8,131.4,135,138.6,142.2,156.6;54.6:-128.8,-125.1,-121.3,-117.5,-113.7,-109.9,-106.1,-102.3,-98.5,-94.7,-90.9,-87.2,-83.4,-79.6,-75.8,-72,-68.2,-64.4,-60.6,-7.6,22.7,26.5,30.3,34.1,37.9,41.7,45.5,49.3,53.1,56.8,60.6,64.4,68.2,72,75.8,79.6,83.4,87.2,90.9,94.7,98.5,102.3,106.1,109.9,113.7,117.5,121.3,125.1,128.8,132.6,136.4,159.2;56.8:-158,-154,-130,-126,-122,-118,-114,-110,-106,-102,-98,-94,-90,-74,-70,-66,-62,-6,10,14,22,26,30,34,38,42,46,50,54,58,62,66,70,74,78,82,86,90,94,98,102,106,110,114,118,122,126,130,134,138,158,162;59:-160.7,-156.4,-135,-130.7,-126.4,-122.1,-117.9,-113.6,-109.3,-105,-100.7,-96.4,-75,-70.7,6.4,15,23.6,27.9,32.1,36.4,40.7,45,49.3,53.6,57.9,62.1,66.4,70.7,75,79.3,83.6,87.9,92.1,96.4,100.7,105,109.3,113.6,117.9,122.1,126.4,130.7,135,139.3,152.1,160.7;61.2:-164.1,-159.5,-154.9,-150.4,-145.8,-141.3,-136.7,-132.2,-127.6,-123,-118.5,-113.9,-109.4,-104.8,-100.3,-95.7,-77.5,-72.9,-45.6,9.1,13.7,22.8,27.3,31.9,36.5,41,45.6,50.1,54.7,59.2,63.8,68.4,72.9,77.5,82,86.6,91.1,95.7,100.3,104.8,109.4,113.9,118.5,123,127.6,132.2,136.7,141.3,145.8,150.4,154.9,164.1,168.6;63.4:-157.8,-152.9,-147.9,-143,-138.1,-133.2,-128.2,-123.3,-118.4,-113.4,-108.5,-103.6,-98.6,-93.7,-69,-49.3,-44.4,9.9,14.8,24.7,29.6,34.5,39.5,44.4,49.3,54.2,59.2,64.1,69,74,78.9,83.8,88.8,93.7,98.6,103.6,108.5,113.4,118.4,123.3,128.2,133.2,138.1,143,147.9,152.9,157.8,162.7,167.7,172.6,177.5;65.6:-177.4,-172.1,-166.8,-161.5,-156.2,-150.9,-145.6,-140.3,-135,-129.7,-124.4,-119.1,-113.8,-108.5,-103.2,-97.9,-92.6,-87.4,-71.5,-50.3,-45,-39.7,-23.8,-18.5,13.2,18.5,29.1,34.4,45,50.3,55.6,60.9,66.2,71.5,76.8,82.1,87.4,92.6,97.9,103.2,108.5,113.8,119.1,124.4,129.7,135,140.3,145.6,150.9,156.2,161.5,166.8,172.1,177.4;67.8:-177.1,-159.7,-153.9,-148.1,-142.3,-136.5,-130.6,-124.8,-119,-107.4,-90,-84.2,-72.6,-66.8,-49.4,-43.5,-37.7,20.3,26.1,31.9,37.7,49.4,55.2,61,66.8,72.6,78.4,84.2,90,95.8,101.6,107.4,113.2,119,124.8,130.6,136.5,142.3,148.1,153.9,159.7,165.5,171.3,177.1;70:-157.5,-151.1,-144.6,-112.5,-106.1,-93.2,-80.4,-73.9,-54.6,-48.2,-41.8,-35.4,-28.9,22.5,28.9,67.5,73.9,80.4,86.8,93.2,99.6,106.1,112.5,118.9,125.4,131.8,138.2,144.6,151.1,157.5,170.4;72.2:-111.6,-97.2,-90,-82.8,-75.6,-54,-46.8,-39.6,-32.4,-25.2,54,75.6,82.8,90,97.2,104.4,111.6,118.8,126,140.4,147.6;74.4:-53.2,-45,-36.8,-28.6,-20.5,94.1,102.3;76.6:-118.4,-108.9,-99.5,-80.5,-61.6,-52.1,-42.6,-33.2,-23.7,108.9;78.8:-84.4,-61.9,-50.6,-39.4,-28.1,16.9;81:-76.2,-62.3,-48.5,-34.6,-20.8;83.2:-37.9";
+const GB_ZONAS={"Europe/Madrid":[40.4,-3.7,"Madrid"],"Atlantic/Canary":[28.1,-15.4,"Las Palmas"],"Europe/London":[51.5,-0.1,"Londres"],"Europe/Dublin":[53.3,-6.3,"Dublín"],"Europe/Lisbon":[38.7,-9.1,"Lisboa"],"Europe/Paris":[48.9,2.35,"París"],"Europe/Berlin":[52.5,13.4,"Berlín"],"Europe/Rome":[41.9,12.5,"Roma"],"Europe/Amsterdam":[52.4,4.9,"Ámsterdam"],"Europe/Brussels":[50.8,4.35,"Bruselas"],"Europe/Zurich":[47.4,8.5,"Zúrich"],"Europe/Vienna":[48.2,16.4,"Viena"],"Europe/Prague":[50.1,14.4,"Praga"],"Europe/Warsaw":[52.2,21.0,"Varsovia"],"Europe/Budapest":[47.5,19.0,"Budapest"],"Europe/Bucharest":[44.4,26.1,"Bucarest"],"Europe/Sofia":[42.7,23.3,"Sofía"],"Europe/Athens":[38.0,23.7,"Atenas"],"Europe/Istanbul":[41.0,29.0,"Estambul"],"Europe/Kiev":[50.45,30.5,"Kiev"],"Europe/Kyiv":[50.45,30.5,"Kiev"],"Europe/Moscow":[55.8,37.6,"Moscú"],"Europe/Stockholm":[59.3,18.1,"Estocolmo"],"Europe/Oslo":[59.9,10.75,"Oslo"],"Europe/Copenhagen":[55.7,12.6,"Copenhague"],"Europe/Helsinki":[60.2,24.9,"Helsinki"],"Africa/Casablanca":[33.6,-7.6,"Casablanca"],"Africa/Algiers":[36.75,3.06,"Argel"],"Africa/Tunis":[36.8,10.2,"Túnez"],"Africa/Cairo":[30.0,31.2,"El Cairo"],"Africa/Lagos":[6.5,3.4,"Lagos"],"Africa/Nairobi":[-1.3,36.8,"Nairobi"],"Africa/Johannesburg":[-26.2,28.0,"Johannesburgo"],"Africa/Accra":[5.6,-0.2,"Accra"],"Africa/Addis_Ababa":[9.0,38.7,"Adís Abeba"],"America/New_York":[40.7,-74.0,"Nueva York"],"America/Chicago":[41.9,-87.6,"Chicago"],"America/Denver":[39.7,-105.0,"Denver"],"America/Los_Angeles":[34.05,-118.2,"Los Ángeles"],"America/Phoenix":[33.4,-112.0,"Phoenix"],"America/Anchorage":[61.2,-149.9,"Anchorage"],"Pacific/Honolulu":[21.3,-157.9,"Honolulu"],"America/Toronto":[43.65,-79.4,"Toronto"],"America/Vancouver":[49.3,-123.1,"Vancouver"],"America/Mexico_City":[19.4,-99.1,"Ciudad de México"],"America/Bogota":[4.7,-74.1,"Bogotá"],"America/Lima":[-12.05,-77.0,"Lima"],"America/Santiago":[-33.45,-70.67,"Santiago"],"America/Argentina/Buenos_Aires":[-34.6,-58.4,"Buenos Aires"],"America/Buenos_Aires":[-34.6,-58.4,"Buenos Aires"],"America/Sao_Paulo":[-23.55,-46.6,"São Paulo"],"America/Caracas":[10.5,-66.9,"Caracas"],"America/Havana":[23.1,-82.4,"La Habana"],"America/Panama":[9.0,-79.5,"Panamá"],"America/Montevideo":[-34.9,-56.2,"Montevideo"],"America/La_Paz":[-16.5,-68.15,"La Paz"],"America/Guayaquil":[-2.2,-79.9,"Guayaquil"],"America/Costa_Rica":[9.9,-84.1,"San José"],"America/Halifax":[44.65,-63.6,"Halifax"],"America/Puerto_Rico":[18.5,-66.1,"San Juan"],"America/Santo_Domingo":[18.5,-69.9,"Santo Domingo"],"America/Guatemala":[14.6,-90.5,"Guatemala"],"America/Asuncion":[-25.3,-57.6,"Asunción"],"Asia/Tokyo":[35.7,139.7,"Tokio"],"Asia/Seoul":[37.55,127.0,"Seúl"],"Asia/Shanghai":[31.2,121.5,"Shanghái"],"Asia/Hong_Kong":[22.3,114.2,"Hong Kong"],"Asia/Singapore":[1.35,103.8,"Singapur"],"Asia/Bangkok":[13.75,100.5,"Bangkok"],"Asia/Jakarta":[-6.2,106.8,"Yakarta"],"Asia/Manila":[14.6,121.0,"Manila"],"Asia/Kolkata":[20.6,78.9,"India"],"Asia/Calcutta":[20.6,78.9,"India"],"Asia/Dubai":[25.2,55.3,"Dubái"],"Asia/Riyadh":[24.7,46.7,"Riad"],"Asia/Tehran":[35.7,51.4,"Teherán"],"Asia/Karachi":[24.9,67.0,"Karachi"],"Asia/Dhaka":[23.8,90.4,"Dacca"],"Asia/Jerusalem":[31.8,35.2,"Jerusalén"],"Asia/Baghdad":[33.3,44.4,"Bagdad"],"Asia/Kathmandu":[27.7,85.3,"Katmandú"],"Asia/Taipei":[25.0,121.5,"Taipéi"],"Asia/Ho_Chi_Minh":[10.8,106.7,"Ho Chi Minh"],"Asia/Kuala_Lumpur":[3.1,101.7,"Kuala Lumpur"],"Asia/Colombo":[6.9,79.9,"Colombo"],"Asia/Tashkent":[41.3,69.2,"Taskent"],"Asia/Almaty":[43.25,76.95,"Almaty"],"Asia/Novosibirsk":[55.0,82.9,"Novosibirsk"],"Asia/Vladivostok":[43.1,131.9,"Vladivostok"],"Australia/Sydney":[-33.9,151.2,"Sídney"],"Australia/Melbourne":[-37.8,145.0,"Melbourne"],"Australia/Brisbane":[-27.5,153.0,"Brisbane"],"Australia/Perth":[-31.95,115.9,"Perth"],"Australia/Adelaide":[-34.9,138.6,"Adelaida"],"Pacific/Auckland":[-36.85,174.8,"Auckland"],"Pacific/Fiji":[-18.1,178.4,"Suva"]};
+let gbP=null,gbLoc=null,gbCorre=false,gbT0=0,gbUlt=0;
+function gbPrepara(){
+ if(gbP)return;const v=[];
+ GB_PUNTOS.split(';').forEach(f=>{const i=f.indexOf(':'),la=+f.slice(0,i)*Math.PI/180;f.slice(i+1).split(',').forEach(x=>v.push(la,+x*Math.PI/180))});
+ gbP=new Float32Array(v);
+ let tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+ const z=GB_ZONAS[tz];
+ if(z)gbLoc={lat:z[0]*Math.PI/180,lon:z[1]*Math.PI/180,nombre:z[2],tz:tz,exacta:true};
+ else{const off=-new Date().getTimezoneOffset()/60;gbLoc={lat:35*Math.PI/180,lon:off*15*Math.PI/180,nombre:'tu zona horaria',tz:tz||('UTC'+(off>=0?'+':'')+off),exacta:false}}
+ $('gbPie').textContent='Punto aproximado según la zona horaria de tu Windows ('+gbLoc.tz+(gbLoc.exacta?' → '+gbLoc.nombre:'')+'). No se envía nada a Internet.';
+}
+function gbFrame(ms){
+ const c=$('gbCanvas');if(!c||!gbP)return;
+ const dpr=Math.min(window.devicePixelRatio||1,2),W=c.clientWidth,H=c.clientHeight;if(!W||!H)return;
+ if(c.width!==Math.round(W*dpr)||c.height!==Math.round(H*dpr)){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr)}
+ const g=c.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const R=Math.min(W*0.5,H*0.5)-36,cx=W/2,cy=H*0.43,tau=0.38,ct=Math.cos(tau),st=Math.sin(tau);
+ const t=ms/1000,intro=Math.min(1,t/3),e=1-Math.pow(1-intro,3);
+ const rot=-gbLoc.lon+(1-e)*Math.PI*1.6+Math.sin(t*0.26)*0.85*e;
+ // cuerpo
+ const gr=g.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R);gr.addColorStop(0,'#2A0E18');gr.addColorStop(1,'#080406');
+ g.beginPath();g.arc(cx,cy,R,0,6.2832);g.fillStyle=gr;g.shadowColor='rgba(255,51,85,0.45)';g.shadowBlur=26;g.fill();g.shadowBlur=0;
+ g.lineWidth=1.2;g.strokeStyle='rgba(255,92,120,0.45)';g.stroke();
+ // puntos
+ const n=gbP.length/2;
+ for(let i=0;i<n;i++){
+  const la=gbP[2*i],lo=gbP[2*i+1]+rot,cl=Math.cos(la),x=cl*Math.sin(lo),y0=Math.sin(la),z0=cl*Math.cos(lo);
+  const y=y0*ct-z0*st,z=y0*st+z0*ct;
+  if(z>0){g.fillStyle='rgba(255,92,120,'+(0.18+0.82*z).toFixed(2)+')';g.fillRect(cx+R*x-1,cy-R*y-1,2,2)}
+  else{g.fillStyle='rgba(255,92,120,0.07)';g.fillRect(cx+R*x-0.7,cy-R*y-0.7,1.4,1.4)}
+ }
+ // marcador
+ const lo=gbLoc.lon+rot,cl=Math.cos(gbLoc.lat),mx=cl*Math.sin(lo),my0=Math.sin(gbLoc.lat),mz0=cl*Math.cos(lo);
+ const my=my0*ct-mz0*st,mz=my0*st+mz0*ct;
+ if(mz>0.05&&e>0.85){
+  const a=Math.min(1,(mz-0.05)*3)*Math.min(1,(e-0.85)/0.15),px=cx+R*mx,py=cy-R*my,ph=(t%1.8)/1.8;
+  g.globalAlpha=a;
+  g.beginPath();g.arc(px,py,5+ph*20,0,6.2832);g.strokeStyle='rgba(255,51,85,'+(0.8*(1-ph)).toFixed(2)+')';g.lineWidth=1.6;g.stroke();
+  g.beginPath();g.arc(px,py,5,0,6.2832);g.fillStyle='#FF3355';g.shadowColor='#FF3355';g.shadowBlur=14;g.fill();g.shadowBlur=0;
+  g.beginPath();g.arc(px,py,1.8,0,6.2832);g.fillStyle='#FFFFFF';g.fill();
+  const tx=NX.t('Tú')+' · '+(NX.idioma()==='en'&&gbLoc.exacta?gbLoc.tz.split('/').pop().replace(/_/g,' '):NX.t(gbLoc.nombre));g.font='600 12px "Space Grotesk",sans-serif';const w=g.measureText(tx).width+16,bx=Math.min(px+12,W-w-6),by=py-30;
+  g.fillStyle='rgba(20,6,12,0.88)';g.strokeStyle='rgba(255,51,85,0.7)';g.lineWidth=1;
+  g.beginPath();if(g.roundRect)g.roundRect(bx,by,w,22,6);else g.rect(bx,by,w,22);g.fill();g.stroke();
+  g.fillStyle='#F2F2F5';g.fillText(tx,bx+8,by+15);g.globalAlpha=1;
+ }
+}
+function gbBucle(now){
+ if(!gbCorre)return;
+ const visible=$('v-red').classList.contains('on')&&!document.hidden;
+ if(!visible){gbCorre=false;return}
+ if(now-gbUlt>=33){gbUlt=now;gbFrame(now-gbT0)}
+ requestAnimationFrame(gbBucle);
+}
+function gbIniciar(){gbPrepara();if(gbCorre)return;gbCorre=true;gbT0=performance.now();gbUlt=0;requestAnimationFrame(gbBucle)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&$('v-red').classList.contains('on'))gbIniciar()});
+let ajPrefs={telaranas:true,brillo:true},ajOcupado=false;
+function ajMsg(t,c){const e=$('ajMsg');if(!t){e.style.display='none';return}e.style.display='block';e.style.color=c||'#C8C8D6';e.textContent=t}
+function ajAplicar(){document.body.classList.toggle('sw-off',!ajPrefs.telaranas);document.body.classList.toggle('sb-off',!ajPrefs.brillo);
+ $('ajTela').classList.toggle('on',ajPrefs.telaranas);$('ajBrillo').classList.toggle('on',ajPrefs.brillo)}
+async function ajCargar(){
+ let r;try{r=await pywebview.api.ajustes_leer()}catch(x){r={ok:false}}
+ if(r&&r.ok){ajPrefs=r.prefs;ajAplicar();NX.poner(ajPrefs.idioma||NX.auto());
+  $('ajRevInfo').textContent=(r.revertibles?'Hay '+r.revertibles+(r.revertibles===1?' cambio':' cambios')+' que se pueden revertir. ':'Ahora mismo no hay cambios que revertir. ')+'Las apps quitadas con Debloat no vuelven solas: se reinstalan desde la Microsoft Store.'}
+}
+$('dsc').addEventListener('click',()=>{
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));$('gear').classList.remove('on');$('dsc').classList.add('on');
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('v-discord').classList.add('on');cmMsg('');cmCargar()});
+$('gear').addEventListener('click',()=>{
+ document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));$('gear').classList.add('on');$('dsc').classList.remove('on');
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));$('v-ajustes').classList.add('on');ajMsg('');ajCargar()});
+async function ajGuardar(k){ajPrefs[k]=!ajPrefs[k];ajAplicar();try{await pywebview.api.ajustes_guardar(ajPrefs)}catch(x){}}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',async()=>{NX.poner(b.dataset.lang);ajPrefs.idioma=b.dataset.lang;try{await pywebview.api.ajustes_guardar(ajPrefs)}catch(x){}}));
+NX.poner(NX.auto());
+$('ajTela').addEventListener('click',()=>ajGuardar('telaranas'));
+$('ajBrillo').addEventListener('click',()=>ajGuardar('brillo'));
+$('ajLic').addEventListener('click',()=>{const e=$('ajLicTxt');const ver=e.style.display==='none';e.style.display=ver?'block':'none';$('ajLic').textContent=ver?'Ocultar':'Ver'});
+$('ajExportar').addEventListener('click',async()=>{
+ if(ajOcupado)return;let r;try{r=await pywebview.api.registro_exportar()}catch(x){r={ok:false,mensaje:String(x)}}
+ ajMsg(r.ok?'Listo: guardado en '+r.ruta:'No se pudo exportar: '+(r.mensaje||''),r.ok?'#34E07F':'#FF5C78')});
+let ajConfR=false,ajConfT=false;
+$('ajReset').addEventListener('click',async()=>{
+ const b=$('ajReset');if(ajOcupado)return;
+ if(!ajConfR){ajConfR=true;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{if(ajConfR){ajConfR=false;b.textContent='Restablecer'}},4000);return}
+ ajConfR=false;b.textContent='Restablecer';
+ let r;try{r=await pywebview.api.ajustes_restablecer()}catch(x){r={ok:false,mensaje:String(x)}}
+ if(r.ok){ajPrefs=r.prefs;ajAplicar();ajMsg('Listo: los ajustes de Nanix vuelven a los valores iniciales.','#34E07F')}else ajMsg(r.mensaje||'No se pudo restablecer.','#FF5C78')});
+$('ajRevertir').addEventListener('click',async()=>{
+ const b=$('ajRevertir');if(ajOcupado)return;
+ if(!ajConfT){ajConfT=true;b.textContent='Pulsa otra vez para confirmar';setTimeout(()=>{if(ajConfT){ajConfT=false;b.textContent='Revertir todo'}},4000);return}
+ ajConfT=false;ajOcupado=true;b.style.opacity='.5';b.textContent='Revirtiendo…';ajMsg('Creando el punto de restauración y revirtiendo todo. Puede tardar un par de minutos.','#C8C8D6');
+ let r;try{r=await pywebview.api.revertir_todo()}catch(x){r={ok:false,mensaje:'Error inesperado: '+x}}
+ ajOcupado=false;b.style.opacity='1';b.textContent='Revertir todo';
+ if(r.mensaje&&!r.revertidos)ajMsg(r.mensaje,r.ok?'#FFB020':'#FF5C78');
+ else ajMsg((r.ok?'Listo: ':'Se revirtieron '+r.revertidos+' cambios, pero hubo problemas: '+(r.fallos||[]).join('; ')+'. ')+(r.ok?r.revertidos+(r.revertidos===1?' cambio revertido.':' cambios revertidos.'):'')+(r.apps?' Las '+r.apps+(r.apps===1?' app quitada':' apps quitadas')+' con Debloat se reinstalan desde la Microsoft Store.':''),r.ok?'#34E07F':'#FFB020');
+ pgHecho=false;rdHecho=false;pvHecho=false;rnHecho=false;ajCargar()});
+
+async function bvCerrar(){$('bienv').classList.remove('on');try{await pywebview.api.bienvenida_hecha()}catch(e){}}
+$('bvDiscord').addEventListener('click',async()=>{try{await pywebview.api.abrir_comunidad('discord')}catch(e){}bvCerrar()});
+$('bvNo').addEventListener('click',bvCerrar);
+async function bvInicio(){try{const r=await pywebview.api.bienvenida_estado();if(r.mostrar)$('bienv').classList.add('on')}catch(e){}}
+window.addEventListener('pywebviewready',async()=>{await ajCargar();bvInicio();
+ try{pintarInfo(await pywebview.api.info_estatica())}catch(e){}
+ await tick();setInterval(tick,1000);
+ rpEstado();
+});
+</script></body></html>
