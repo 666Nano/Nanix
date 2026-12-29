@@ -3,173 +3,299 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nanix · Optimizador de Windows gratuito</title>
-<meta name="description" content="Nanix limpia, acelera y protege tu PC con Windows. Gratis, sin telemetría y con un punto de restauración antes de cada cambio.">
+<title>Nanix · Optimizador gratis para Windows 10 y 11</title>
+<meta name="description" content="Limpieza, rendimiento, privacidad y red en un solo programa. Gratis, sin cuentas y con un punto de restauración antes de cada cambio.">
+<meta name="theme-color" content="#050205">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nanix · Optimizador gratis para Windows 10 y 11">
+<meta property="og:description" content="Limpieza, rendimiento, privacidad y red. Con punto de restauración antes de cada cambio.">
+<meta property="og:url" content="https://666nano.github.io/Nanix/">
+<meta property="og:image" content="https://666nano.github.io/Nanix/img/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@1,800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--red:#FF3355;--red2:#FF5C78;--bg:#050205;--card:#120a0f;--line:#3a1622;--txt:#F2F2F5;--mut:#C4C4D2}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
-a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;line-height:1.55;overflow-x:clip}
+a{color:inherit}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red2);outline-offset:3px;border-radius:8px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 28px}
-.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 800px 600px at 78% 10%,rgba(255,51,85,.28),transparent 70%),radial-gradient(ellipse 700px 500px at 0 0,rgba(176,0,31,.5),transparent 70%)}
-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:22px 0}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.wm{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:28px;letter-spacing:3px;text-shadow:0 0 18px rgba(255,51,85,.6)}
-nav{display:flex;gap:26px;align-items:center;font-size:15px;font-weight:500}
-nav a{text-decoration:none;color:var(--mut)}nav a:hover{color:#fff}
-.btn{display:inline-block;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:16px 30px;border-radius:14px;font-size:18px;box-shadow:0 0 34px rgba(255,51,85,.45);transition:transform .15s,box-shadow .15s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(255,51,85,.7)}
-.btn.sm{padding:10px 20px;font-size:15px;border-radius:10px;color:#fff}
-.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--txt)}
-.btn.ghost:hover{border-color:var(--red);box-shadow:none}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid #1d0a12}
-.hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:90px;text-align:center}
-.eyebrow{font-size:14px;font-weight:600;letter-spacing:4px;color:var(--red2);margin-top:50px}
-h1{font-size:clamp(44px,7vw,92px);line-height:1.03;letter-spacing:-2px;margin:18px 0 22px;font-weight:800}
+.wm{font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;letter-spacing:2px;font-size:21px;text-shadow:0 0 18px rgba(255,51,85,.6)}
+/* menú flotante */
+.menu{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:7px 8px 7px 12px;border-radius:18px;background:rgba(14,6,10,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #42192a;box-shadow:0 14px 40px rgba(0,0,0,.5);white-space:nowrap}
+.menu .brand{display:flex;align-items:center;gap:7px;text-decoration:none;margin-right:8px}
+.menu .l{padding:8px 12px;border-radius:11px;text-decoration:none;font-size:14.5px;font-weight:500;color:var(--mut);transition:background .2s,color .2s}
+.menu .l:hover{color:#fff}.menu .l.on{background:rgba(255,51,85,.17);color:#fff}
+.ib{width:36px;height:36px;border-radius:11px;border:1px solid transparent;background:none;display:grid;place-items:center;cursor:pointer;color:var(--mut);text-decoration:none;padding:0;transition:border-color .2s,color .2s}
+.ib:hover{color:#fff;border-color:#6a2030}.ib img{width:22px;height:22px;display:block;border-radius:5px}
+.ib.txt{font-size:13px;font-weight:700}
+.sep{width:1px;height:20px;background:#42192a;margin:0 4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;padding:16px 30px;border-radius:14px;font-size:18px;box-shadow:0 0 34px rgba(255,51,85,.45);transition:transform .15s,box-shadow .15s,border-color .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 48px rgba(255,51,85,.7)}.btn:active{transform:scale(.975)}
+.btn.sm{padding:9px 16px;font-size:14.5px;border-radius:11px;box-shadow:none;margin-left:4px}
+.btn.ghost{background:rgba(255,255,255,.03);border:1px solid #57202f;box-shadow:none}.btn.ghost:hover{border-color:var(--red)}
+.sm-m{display:none!important}button.btn{border:0;cursor:pointer}
+/* portada */
+.hero{position:relative;padding:150px 0 40px;text-align:center}
+.haz{position:absolute;inset:0 0 auto;height:900px;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
+.haz:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 760px 480px at 50% 24%,rgba(255,51,85,.26),transparent 70%),radial-gradient(ellipse 700px 500px at 0 0,rgba(150,0,28,.42),transparent 70%),radial-gradient(ellipse 600px 460px at 100% 8%,rgba(120,0,26,.36),transparent 70%)}
+.haz svg{position:absolute;left:50%;top:-40px;width:900px;margin-left:-450px;height:auto}
+.haz rect{fill:none;stroke:#FF3355}
+.haz .b{animation:lat 6s ease-in-out infinite;transform-origin:450px 400px}
+@keyframes lat{50%{opacity:.25;transform:scale(1.035)}}
+.hero .wrap{position:relative}
+h1{font-size:clamp(44px,7.4vw,96px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;font-weight:800;text-wrap:balance}
 h1 em{font-style:normal;color:var(--red);text-shadow:0 0 40px rgba(255,51,85,.55)}
-.lead{font-size:clamp(18px,2vw,22px);color:var(--mut);max-width:680px;margin:0 auto 34px}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
-.small{font-size:14px;color:#A8A8BA}
-.shot{position:relative;margin:64px auto 0;max-width:1040px}
-.shot img.panel{display:block;width:100%;height:auto;border-radius:18px;border:1px solid #5a1a2a;box-shadow:0 0 110px rgba(255,51,85,.38),0 30px 80px rgba(0,0,0,.7)}
-.shot img.mascot{position:absolute;right:-30px;bottom:-50px;width:min(220px,22vw);height:auto;filter:drop-shadow(0 0 26px rgba(255,51,85,.7))}
-section{padding:96px 0}
-h2{font-size:clamp(32px,4.4vw,52px);line-height:1.08;letter-spacing:-1px;margin:0 0 14px;font-weight:800;text-align:center}
-.sub{color:var(--mut);font-size:19px;text-align:center;max-width:640px;margin:0 auto 52px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lead{font-size:clamp(18px,2vw,22px);color:var(--mut);max-width:640px;margin:0 auto 32px;text-wrap:pretty}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.small{font-size:14.5px;color:#B4B4C4}
+h2{font-size:clamp(32px,4.6vw,56px);line-height:1.06;letter-spacing:-.028em;margin:0 0 14px;font-weight:800;text-align:center;text-wrap:balance}
+.sub{color:var(--mut);font-size:19px;text-align:center;max-width:620px;margin:0 auto 46px;text-wrap:pretty}
+section{padding:110px 0;position:relative}
+/* app interactiva */
+#app{padding:56px 0 110px}
+#app .wrap{max-width:1300px}
+.marco{position:relative;border-radius:18px;border:1px solid #6a2030;overflow:hidden;background:#0a0407;box-shadow:0 0 110px rgba(255,51,85,.3),0 30px 80px rgba(0,0,0,.7)}
+.barra{display:flex;align-items:center;gap:10px;height:42px;padding:0 16px;background:#14070d;border-bottom:1px solid #3a1622;font-size:13.5px;color:var(--mut)}
+.barra b{display:inline-flex;align-items:center;gap:7px;color:#fff;font-weight:600}
+.punto{width:8px;height:8px;border-radius:50%;background:#34E07F}
+.barra span:last-child{margin-left:auto}
+.pant{position:relative;aspect-ratio:1280/800;overflow:hidden}
+.pant iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;opacity:0;transition:opacity .4s}
+.pant iframe.ya{opacity:1}
+.pant>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.movil{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 28px 14px;margin:0 -28px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid #57202f;background:none;border-radius:11px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--red);border-color:var(--red)}
+/* viaje */
+#viaje{padding:0;height:620vh}
+.fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.fijo canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fijo:before,.fijo:after{content:"";position:absolute;left:0;right:0;height:120px;z-index:1;pointer-events:none}
+.fijo:before{top:0;background:linear-gradient(var(--bg),transparent)}.fijo:after{bottom:0;background:linear-gradient(transparent,var(--bg))}
+.vel{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,2,5,.93) 12%,rgba(5,2,5,.7) 32%,transparent 54%);opacity:0;transition:opacity .5s}.vel.on{opacity:1}
+.par{position:absolute;z-index:2;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s,transform .5s;transform:translateY(18px)}
+.par.on{opacity:1;visibility:visible;transform:none}
+.par.lado{left:max(28px,calc(50vw - 600px));top:50%;margin-top:-140px;width:min(400px,36vw)}
+.par.lado h3{font-size:clamp(34px,3.8vw,54px);line-height:1.03;letter-spacing:-.03em;margin:12px 0 14px;font-weight:800;text-wrap:balance}
+.par.lado p{margin:0;font-size:18px;color:var(--mut)}
+.est{display:inline-flex;align-items:center;gap:9px;font-size:15px;font-weight:600;color:#C4C4D2}
+.est i{width:9px;height:9px;border-radius:50%;background:#8a8a98;animation:pul 1s infinite}
+.est.ok i{background:#34E07F;animation:none}.est .o{display:none}.est.ok .a{display:none}.est.ok .o{display:inline}
+@keyframes pul{50%{opacity:.25}}
+.par.cen{left:0;right:0;text-align:center;padding:0 28px}.par.ini{top:16vh}.par.fin{top:14vh}
+.par.cen h2{text-shadow:0 0 40px var(--bg),0 0 20px var(--bg)}.par.cen p{text-shadow:0 0 14px var(--bg),0 0 8px var(--bg);margin-bottom:26px;color:#dcdce6}
+.sin3d #viaje{height:auto;padding:110px 0}.sin3d .fijo{position:static;height:auto;display:grid;gap:44px;justify-items:center}.sin3d .fijo canvas,.sin3d .fijo:before,.sin3d .fijo:after,.sin3d .est{display:none}.sin3d .par{position:static;opacity:1;visibility:visible;transform:none;margin:0!important;width:min(620px,100%)!important;text-align:center;padding:0 28px}
+/* tarjetas y pasos */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .2s,box-shadow .2s}
 .card:hover{border-color:var(--red);box-shadow:0 0 36px rgba(255,51,85,.18)}
-.ico{width:46px;height:46px;border-radius:12px;background:rgba(255,51,85,.14);border:1px solid #6a2030;display:grid;place-items:center;margin-bottom:16px}
-.card h3{margin:0 0 6px;font-size:21px}
-.card p{margin:0;color:var(--mut);font-size:16px}
-.safe{background:linear-gradient(180deg,#0b0409,#12060c);border-top:1px solid #1d0a12;border-bottom:1px solid #1d0a12}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
-.step{border:1px solid var(--line);border-radius:18px;padding:28px;background:var(--card);position:relative}
-.step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);font-weight:800;margin-bottom:16px;box-shadow:0 0 24px rgba(255,51,85,.5)}
-.step h3{margin:0 0 6px;font-size:21px}.step p{margin:0;color:var(--mut)}
-.tags{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:34px}
-.tag{padding:10px 20px;border-radius:999px;border:1px solid #6a2030;background:rgba(255,51,85,.1);font-weight:600;font-size:16px}
+.ico{width:46px;height:46px;border-radius:12px;background:rgba(255,51,85,.14);border:1px solid #6a2030;display:grid;place-items:center;margin-bottom:16px;color:var(--red2)}
+.card h3,.paso h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}.card p,.paso p{margin:0;color:var(--mut);font-size:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.seg h2,.seg .sub{text-align:left;margin-left:0}.seg .sub{margin-bottom:0}
+.linea{list-style:none;margin:0;padding:0;position:relative}
+.linea:before{content:"";position:absolute;left:21px;top:26px;bottom:60px;width:2px;background:linear-gradient(var(--red),#3a1622)}
+.linea li{position:relative;padding:0 0 34px 68px}.linea li:last-child{padding-bottom:0}
+.linea li>span{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:14px;background:#2a0b15;border:1px solid var(--red);display:grid;place-items:center;color:#fff}
+.linea h3{margin:0 0 4px;font-size:21px}.linea p{margin:0;color:var(--mut)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.paso{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden}
+.paso .dib{height:190px;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 100%,rgba(255,51,85,.2),transparent 70%),#0c0509;border-bottom:1px solid var(--line)}
+.paso .tx{padding:22px 24px 26px}.paso h3 span{color:var(--red2);margin-right:8px}
+.av{width:230px;background:#1d4f8f;border-radius:6px;padding:14px 16px;font-size:12px;line-height:1.4;color:#fff;text-align:left}
+.av b{display:block;font-size:15px;margin-bottom:4px;font-weight:600}.av u{text-underline-offset:2px;outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+.av div{margin-top:14px;display:flex;justify-content:flex-end}.av em{font-style:normal;border:1px solid #fff;padding:4px 10px;outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+.arch{display:flex;align-items:center;gap:14px;border:1px solid #57202f;border-radius:14px;padding:12px 18px;background:#160a10;font-weight:600;text-align:left;line-height:1.3}.arch small{display:block;color:var(--mut);font-weight:400}
+.uac{display:flex;gap:10px}.uac span{padding:11px 30px;border-radius:9px;font-weight:600;border:1px solid #57202f;color:var(--mut)}.uac span:first-child{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 0 26px rgba(255,51,85,.5)}
+/* discord */
+.disc{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:30px;border-radius:26px;border:1px solid #6a2030;padding:52px 56px;background:radial-gradient(ellipse 520px 420px at 88% 50%,rgba(255,51,85,.34),transparent 72%),#10060b;overflow:hidden}
+.disc h2,.disc .sub{text-align:left;margin-left:0}.disc .sub{margin-bottom:28px}
+.disc .mas{width:min(300px,100%);height:auto;justify-self:center;filter:drop-shadow(0 0 34px rgba(255,51,85,.55));animation:flo 6s ease-in-out infinite}
+@keyframes flo{50%{transform:translateY(-12px)}}
+.btn.dis{background:#5865F2;box-shadow:0 0 34px rgba(88,101,242,.45)}.btn.dis:hover{box-shadow:0 0 46px rgba(88,101,242,.7)}.btn.dis img{width:26px;height:26px;border-radius:6px}
 .faq{max-width:820px;margin:0 auto}
 details{border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:12px;padding:0 22px}
 summary{cursor:pointer;padding:20px 0;font-weight:600;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--red);font-size:26px;line-height:1}
-details[open] summary:after{content:"–"}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--red);font-size:26px;line-height:1}details[open] summary:after{content:"–"}
 details p{margin:0 0 20px;color:var(--mut)}
-.final{text-align:center;position:relative;overflow:hidden}
-.final .glow{background:radial-gradient(ellipse 700px 400px at 50% 100%,rgba(255,51,85,.3),transparent 70%)}
-.final .wrap{position:relative}
-footer{border-top:1px solid #1d0a12;padding:34px 0;color:#A8A8BA;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--mut)}
-@media(max-width:860px){.grid,.steps{grid-template-columns:1fr}nav a.hide{display:none}.shot img.mascot{right:-8px;bottom:-34px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+footer{position:relative;overflow:hidden;padding:110px 0 0;text-align:center}
+footer:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 900px 480px at 50% 100%,rgba(255,51,85,.3),transparent 70%);pointer-events:none}
+footer .wrap{position:relative}
+.pie{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:90px;font-size:15px;color:#B4B4C4}
+.gig{position:relative;font-family:'Exo 2',sans-serif;font-style:italic;font-weight:800;font-size:27vw;line-height:.72;letter-spacing:.01em;margin:34px 0 -.07em;user-select:none;color:transparent;background:linear-gradient(rgba(255,51,85,.62),rgba(255,51,85,.04) 88%);-webkit-background-clip:text;background-clip:text}
+/* aparecer al bajar */
+.js .ap{opacity:0;filter:blur(9px);transform:translateY(22px);transition:opacity .7s,filter .7s,transform .7s}.js .ap.ve{opacity:1;filter:none;transform:none}
+@media(max-width:1060px){.menu .l{display:none}}
+@media(max-width:860px){
+.menu{left:12px;right:12px;transform:none;top:10px}.menu .brand{margin-right:auto}.menu .sep,.menu .gh{display:none}
+.hero{padding-top:128px}section{padding:84px 0}.wrap{padding:0 20px}
+.sm-d{display:none!important}.sm-m{display:inline-flex!important}.escr{display:none}.movil{display:block}.movil .marco img{display:block;width:100%;height:auto}.chips{padding:0 20px 14px;margin:0 -20px}
+#app{padding:30px 0 84px}#viaje{height:560vh}
+.vel{background:linear-gradient(transparent 45%,rgba(5,2,5,.8))}.par.fin{top:104px}
+.par.lado{left:20px;right:20px;width:auto;top:auto;bottom:max(34px,env(safe-area-inset-bottom));margin:0;padding:20px;border-radius:18px;background:rgba(12,5,9,.82);border:1px solid #42192a}
+.par.lado h3{font-size:30px;margin:8px 0 8px}.par.lado p{font-size:16px}.par.ini{top:104px}
+.grid,.pasos,.seg,.disc{grid-template-columns:1fr}.seg{gap:40px}.disc{padding:36px 24px;text-align:left}.disc .mas{width:200px;order:-1}
+.pie{justify-content:center;margin-top:64px}}
+@media(max-width:380px){.menu .wm{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<div class="hero">
-<div class="glow"></div>
-<div class="wrap">
-<header>
-<a class="brand" href="#">
-<svg width="44" height="44" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A92"/><stop offset="1" stop-color="#C4002A"/></linearGradient></defs><rect x="22" y="22" width="76" height="76" rx="18" transform="rotate(45 60 60)" fill="url(#g)"/><path d="M45 79L45 41L75 79L75 41" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<span class="wm">NANIX</span>
-</a>
-<nav>
-<a class="hide" href="#que-hace">Qué hace</a>
-<a class="hide" href="#seguridad">Seguridad</a>
-<a class="hide" href="#preguntas">Preguntas</a>
-<a class="btn sm" href="https://github.com/666Nano/Nanix/releases/latest">Descargar</a>
+<nav class="menu" aria-label="Menú">
+<a class="brand" href="#top" aria-label="Nanix"><svg width="32" height="32" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g32" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A92"/><stop offset="1" stop-color="#C4002A"/></linearGradient></defs><rect x="22" y="22" width="76" height="76" rx="18" transform="rotate(45 60 60)" fill="url(#g32)"/><path d="M45 79L45 41L75 79L75 41" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="wm">NANIX</span></a>
+<a class="l" href="#app" data-en="The app">La app</a>
+<a class="l" href="#viaje" data-en="How it checks">Cómo revisa tu PC</a>
+<a class="l" href="#seguridad" data-en="Safety">Seguridad</a>
+<a class="l" href="#instalar" data-en="Install">Instalar</a>
+<a class="l" href="#preguntas" data-en="FAQ">Preguntas</a>
+<span class="sep"></span>
+<a class="ib" href="https://discord.gg/hdn3SGBmka" target="_blank" rel="noopener" aria-label="Discord"><img src="app/discord.png" alt=""></a>
+<a class="ib gh" href="https://github.com/666Nano/Nanix" target="_blank" rel="noopener" aria-label="GitHub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></a>
+<button class="ib txt" id="idioma" aria-label="Switch to English">EN</button>
+<button class="ib" id="sonido" aria-label="Silenciar sonidos" aria-pressed="false"></button>
+<a class="btn sm sm-d baja" href="https://github.com/666Nano/Nanix/releases/latest/download/Nanix.exe" data-en="Download">Descargar</a><button class="btn sm sm-m env" type="button" data-en="To my PC">Al PC</button>
 </nav>
-</header>
 
-<div class="eyebrow">OPTIMIZADOR DE WINDOWS · GRATIS</div>
-<h1>Tu PC, a tope.<br><em>Con marcha atrás.</em></h1>
-<p class="lead">Limpieza, rendimiento, privacidad y red en un solo sitio. Hecho para la comunidad, sin cuentas ni anuncios.</p>
+<div class="hero" id="top">
+<div class="haz" aria-hidden="true"><svg viewBox="0 0 900 800"><g class="b" style="filter:blur(14px)"><rect x="230" y="180" width="440" height="440" rx="96" transform="rotate(45 450 400)" stroke-width="10" opacity=".5"/></g><g class="b"><rect x="230" y="180" width="440" height="440" rx="96" transform="rotate(45 450 400)" stroke-width="1.6" opacity=".75"/></g><rect x="150" y="100" width="600" height="600" rx="130" transform="rotate(45 450 400)" stroke-width="1" opacity=".2"/></svg></div>
+<div class="wrap">
+<h1 data-en="Your PC, full speed.<br><em>With an undo.</em>">Tu PC, a tope.<br><em>Con marcha atrás.</em></h1>
+<p class="lead" data-en="Cleanup, performance, privacy and network in one app. Free, with no accounts and no ads.">Limpieza, rendimiento, privacidad y red en un solo programa. Gratis, sin cuentas ni anuncios.</p>
 <div class="cta">
-<a class="btn" href="https://github.com/666Nano/Nanix/releases/latest">Descargar para Windows</a>
-<a class="btn ghost" href="https://github.com/666Nano/Nanix">Ver el código</a>
+<a class="btn sm-d baja" href="https://github.com/666Nano/Nanix/releases/latest/download/Nanix.exe" data-en="Download for Windows">Descargar para Windows</a><button class="btn sm-m env" type="button" data-en="Send it to my PC">Enviármelo al PC</button>
+<a class="btn ghost" href="#app" ><span class="sm-d" data-en="Try the demo">Probar la demo</span><span class="sm-m" data-en="See it inside">Verlo por dentro</span></a>
 </div>
-<div class="small">Versión 0.1 · Windows 10 y 11 · Español e inglés<span id="desc"></span></div>
-
-<div class="shot">
-<img class="panel" src="img/panel.webp" alt="Panel de Nanix con el uso de CPU, GPU, RAM y disco" width="1800" height="1117">
-<img class="mascot" src="img/mascota.png" alt="" width="256" height="256">
-</div>
+<div class="small"><span data-en="Version 0.1 · Windows 10 and 11">Versión 0.1 · Windows 10 y 11</span><span id="desc"></span></div>
 </div>
 </div>
 
-<section id="que-hace">
+<section id="app">
 <div class="wrap">
-<h2>Todo lo que necesitas, sin complicarte</h2>
-<p class="sub">Cada ajuste dice qué hace y cuánto riesgo tiene: bajo, medio o alto. Tú eliges.</p>
-<div class="grid">
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div><h3>Limpieza</h3><p>Eliges exactamente qué se borra y ves cuánto espacio libera antes de tocar nada.</p></div>
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Rendimiento</h3><p>Ajustes para sacar más partido a tu PC, con el riesgo de cada uno a la vista.</p></div>
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3>Privacidad</h3><p>Reduce lo que Windows envía y los anuncios del sistema, hasta donde tu edición lo permite.</p></div>
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h3>Debloat</h3><p>Quita las apps preinstaladas que no usas. Se reinstalan desde la Microsoft Store.</p></div>
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3>Red</h3><p>Cambia de DNS, mide tu conexión, ajusta la tarjeta de red y renueva la IP.</p></div>
-<div class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF5C78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h3>Restauración</h3><p>Crea y borra puntos de restauración y deshaz cualquier ajuste, uno a uno.</p></div>
+<div class="escr">
+<div class="marco"><div class="barra"><b><i class="punto"></i><span data-en="Interactive demo">Demo interactiva</span></b><span data-en="Click anything: it’s sample data and doesn’t touch your PC">Pulsa donde quieras: son datos de ejemplo y no toca tu PC</span></div>
+<div class="pant" id="pant"><img src="img/m-panel.webp" alt="Panel de Nanix" width="1280" height="800"></div></div>
+</div>
+<div class="movil">
+<div class="chips" id="chips"><button class="chip on" data-v="inicio" data-en="Home">Inicio</button><button class="chip" data-v="limpieza" data-en="Cleanup">Limpieza</button><button class="chip" data-v="rendimiento" data-en="Performance">Rendimiento</button><button class="chip" data-v="privacidad" data-en="Privacy">Privacidad</button><button class="chip" data-v="red" data-en="Network">Red</button></div>
+<div class="marco"><img id="mimg" src="img/m-inicio.webp" alt="Pantalla de Nanix" width="720" height="860"></div>
+<p class="small" style="text-align:center;margin:16px 0 0" data-en="On a computer you can try the whole app right here.">En ordenador puedes probar la app entera desde aquí.</p>
 </div>
 </div>
 </section>
 
-<section class="safe" id="seguridad">
-<div class="wrap">
-<h2>Pensado para que no pase nada</h2>
-<p class="sub">Antes de cada cambio, Nanix se protege a sí mismo. Si no puede, no toca nada.</p>
-<div class="steps">
-<div class="step"><h3>Punto de restauración</h3><p>Nanix lo crea y comprueba que existe antes de cualquier cambio.</p></div>
-<div class="step"><h3>Cambio aplicado</h3><p>Se guarda el valor anterior de cada ajuste para poder volver atrás.</p></div>
-<div class="step"><h3>Revertir cuando quieras</h3><p>Deshaz un ajuste concreto o todos a la vez desde el historial.</p></div>
-</div>
-<div class="tags">
-<span class="tag">Sin telemetría</span>
-<span class="tag">Sin cuentas</span>
-<span class="tag">Sin anuncios</span>
-<span class="tag">100% gratis</span>
-</div>
+<section id="viaje" aria-label="Viaje por el PC">
+<div class="fijo"><canvas id="lienzo" aria-hidden="true"></canvas>
+<div class="vel" id="vel"></div>
+<div class="par cen ini" data-p="-1"><h2 data-en="Piece by piece">Pieza a pieza</h2><p class="sub" data-en="Scroll to see which part of your PC each Nanix tab looks after.">Baja y mira qué parte de tu PC cuida cada pestaña de Nanix.</p></div>
+<div class="par lado" data-p="0"><div class="est"><i></i><span data-en="Processor:">Procesador:</span> <span class="a" data-en="scanning…">analizando…</span><span class="o" data-en="ready">listo</span></div><h3 data-en="Power, your way.">Energía a tu manera.</h3><p data-en="A high-performance plan and services you can turn off if you don’t use them.">Plan de alto rendimiento y servicios que puedes apagar si no los usas.</p></div>
+<div class="par lado" data-p="1"><div class="est"><i></i><span data-en="Memory:">Memoria:</span> <span class="a" data-en="scanning…">analizando…</span><span class="o" data-en="ready">listo</span></div><h3 data-en="Start with less.">Arranca con lo justo.</h3><p data-en="Choose which apps open at startup and see how much RAM they use.">Elige qué programas se abren solos al encender y mira cuánta RAM usan.</p></div>
+<div class="par lado" data-p="2"><div class="est"><i></i><span data-en="Graphics:">Gráfica:</span> <span class="a" data-en="scanning…">analizando…</span><span class="o" data-en="ready">listo</span></div><h3 data-en="Ready to play.">Lista para jugar.</h3><p data-en="Game Mode, Xbox recording and GPU scheduling, with the risk in plain sight.">Modo de juego, grabación de Xbox y programación de GPU, con su riesgo a la vista.</p></div>
+<div class="par lado" data-p="3"><div class="est"><i></i><span data-en="Drive:">Disco:</span> <span class="a" data-en="scanning…">analizando…</span><span class="o" data-en="ready">listo</span></div><h3 data-en="Clear the clutter.">Fuera lo que sobra.</h3><p data-en="Temp files and caches. See how much each one takes before deleting anything.">Temporales y cachés. Ves cuánto ocupa cada cosa antes de borrar nada.</p></div>
+<div class="par cen fin" data-p="4"><h2 data-en="All checked. You decide.">Todo revisado. Tú decides.</h2><p class="sub" data-en="Nanix changes nothing until you confirm it.">Nanix no cambia nada hasta que tú lo confirmas.</p><a class="btn sm-d baja" href="https://github.com/666Nano/Nanix/releases/latest/download/Nanix.exe" data-en="Download Nanix">Descargar Nanix</a><button class="btn sm-m env" type="button" data-en="Send it to my PC">Enviármelo al PC</button></div>
 </div>
 </section>
 
-<section id="preguntas">
-<div class="wrap">
-<h2>Preguntas frecuentes</h2>
-<p class="sub">Lo que más suele preguntar la gente.</p>
-<div class="faq">
-<details><summary>¿Windows me avisa al abrirlo. Es seguro?</summary><p>Windows (SmartScreen) avisa con los programas nuevos que no están firmados. Pulsa «Más información» y luego «Ejecutar de todas formas». Además, el código está abierto en GitHub para que cualquiera lo revise.</p></details>
-<details><summary>¿Por qué pide permisos de administrador?</summary><p>Los necesita para crear puntos de restauración y cambiar ajustes del sistema. Sin ellos no puede protegerte antes de hacer cambios.</p></details>
-<details><summary>¿Qué protege exactamente el punto de restauración?</summary><p>La configuración de Windows. No recupera archivos que borres ni programas que desinstales. Por eso Nanix te deja elegir qué se borra y avisa de lo que hace cada ajuste.</p></details>
-<details><summary>¿Funciona en Windows 10?</summary><p>Sí. Está probado en Windows 10 (22H2) y en Windows 11. En algunos Windows 10 falta WebView2, un componente gratuito de Microsoft: si es tu caso, Nanix te pregunta y lo instala por ti.</p></details>
-<details><summary>¿Puede desactivar del todo la telemetría?</summary><p>No. En Windows Home y Pro no se puede apagar por completo. Nanix reduce lo que Windows permite y te lo dice con claridad.</p></details>
-<details><summary>¿Cuesta algo? ¿Recoge mis datos?</summary><p>Es gratis y no recoge datos: todo se ejecuta en tu PC, sin cuentas ni conexión a ningún servidor de Nanix.</p></details>
-</div>
-</div>
-</section>
+<section id="que-hace"><div class="wrap">
+<h2 class="ap" data-en="All in one place, no hassle">Todo en un sitio, sin complicarte</h2>
+<p class="sub ap" data-en="Every setting says what it does and how risky it is: low, medium or high.">Cada ajuste dice qué hace y cuánto riesgo tiene: bajo, medio o alto.</p>
+<div class="grid"><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></div><h3 data-en="Cleanup">Limpieza</h3><p data-en="Choose exactly what gets deleted and see how much space it frees before touching anything.">Eliges exactamente qué se borra y ves cuánto espacio libera antes de tocar nada.</p></div><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3 data-en="Performance">Rendimiento</h3><p data-en="Tweaks to get more out of your PC, with each one’s risk in plain sight.">Ajustes para sacar más partido a tu PC, con el riesgo de cada uno a la vista.</p></div><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></div><h3 data-en="Privacy">Privacidad</h3><p data-en="Reduces what Windows sends and system ads, as far as your edition allows.">Reduce lo que Windows envía y los anuncios del sistema, hasta donde tu edición lo permite.</p></div><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9l6 6M15 9l-6 6"/></svg></div><h3 data-en="Debloat">Debloat</h3><p data-en="Remove preinstalled apps you don’t use. Reinstall them from the Microsoft Store.">Quita las apps preinstaladas que no usas. Se reinstalan desde la Microsoft Store.</p></div><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><h3 data-en="Network">Red</h3><p data-en="Change DNS, test your connection, tune the network card and renew your IP.">Cambia de DNS, mide tu conexión, ajusta la tarjeta de red y renueva la IP.</p></div><div class="card ap"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></div><h3 data-en="Restore">Restauración</h3><p data-en="Create and delete restore points and undo any setting, one by one.">Crea y borra puntos de restauración y deshaz cualquier ajuste, uno a uno.</p></div></div>
+</div></section>
 
-<section class="final">
-<div class="glow"></div>
-<div class="wrap">
-<h2>Pruébalo en un minuto</h2>
-<p class="sub">Descárgalo, ábrelo y mira el panel. No cambia nada hasta que tú lo decidas.</p>
-<a class="btn" href="https://github.com/666Nano/Nanix/releases/latest">Descargar Nanix</a>
-<a class="btn ghost" href="https://discord.gg/hdn3SGBmka">Unirme al Discord</a>
-</div>
-</section>
+<section id="seguridad"><div class="wrap seg">
+<div class="ap"><h2 data-en="First, a way back">Primero, un camino de vuelta</h2><p class="sub" data-en="Before every change, Nanix makes sure you can undo it. If it can’t, it touches nothing.">Antes de cada cambio, Nanix se asegura de que puedas deshacerlo. Si no puede, no toca nada.</p></div>
+<ol class="linea">
+<li class="ap"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-en="Restore point">Punto de restauración</h3><p data-en="It creates one and checks that it really exists.">Lo crea y comprueba que existe de verdad.</p></li>
+<li class="ap"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg></span><h3 data-en="Saves how you had it">Guarda cómo lo tenías</h3><p data-en="It records your previous value, not the Windows default.">Apunta tu valor anterior, no el de fábrica de Windows.</p></li>
+<li class="ap"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg></span><h3 data-en="Undo whenever you want">Deshaz cuando quieras</h3><p data-en="One setting or all of them at once, from the history.">Un ajuste concreto o todos a la vez, desde el historial.</p></li>
+</ol></div></section>
 
-<footer>
-<div class="wrap">
-<div>© 2026 Nanix · Versión 0.1</div>
-<div><a href="https://discord.gg/hdn3SGBmka">Discord</a> · <a href="https://github.com/666Nano/Nanix">GitHub</a> · <a href="https://github.com/666Nano/Nanix/blob/main/LICENSE">Licencia</a></div>
-</div>
-</footer>
+<section id="instalar"><div class="wrap">
+<h2 class="ap" data-en="Ready in a minute">Listo en un minuto</h2>
+<p class="sub ap" data-en="Nothing to install. And if Windows warns you, that’s normal: here’s what you’ll see.">No se instala. Y si Windows te avisa, es normal: esto es lo que verás.</p>
+<div class="pasos">
+<div class="paso ap"><div class="dib"><div class="arch"><svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="g46" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7A92"/><stop offset="1" stop-color="#C4002A"/></linearGradient></defs><rect x="22" y="22" width="76" height="76" rx="18" transform="rotate(45 60 60)" fill="url(#g46)"/><path d="M45 79L45 41L75 79L75 41" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><div>Nanix.exe<small>13,6 MB</small></div></div></div><div class="tx"><h3><span>1</span><b data-en="Download it">Descárgalo</b></h3><p data-en="Only from this site or from GitHub.">Solo desde esta web o desde GitHub.</p></div></div>
+<div class="paso ap"><div class="dib"><div class="av"><b data-en="Windows protected your PC">Windows protegió su PC</b><u data-en="More info">Más información</u><div><em data-en="Run anyway">Ejecutar de todas formas</em></div></div></div><div class="tx"><h3><span>2</span><b data-en="Get past the blue notice">Pasa el aviso azul</b></h3><p data-en="It shows because Nanix is new and has no paid signature. Click the two marked buttons.">Sale porque Nanix es nuevo y no lleva firma de pago. Pulsa los dos botones marcados.</p></div></div>
+<div class="paso ap"><div class="dib"><div class="uac"><span data-en="Yes">Sí</span><span>No</span></div></div><div class="tx"><h3><span>3</span><b data-en="Accept the prompt">Acepta los permisos</b></h3><p data-en="It needs them to create restore points and change settings.">Los necesita para crear puntos de restauración y cambiar ajustes.</p></div></div>
+</div></div></section>
+
+<section id="comunidad"><div class="wrap"><div class="disc ap">
+<div><h2 data-en="We build Nanix together">Nanix lo hacemos entre todos</h2><p class="sub" data-en="Get help, suggest ideas and hear the news before anyone else.">Pide ayuda, propón ideas y entérate de las novedades antes que nadie.</p><a class="btn dis" href="https://discord.gg/hdn3SGBmka" target="_blank" rel="noopener"><img src="app/discord.png" alt=""><span data-en="Join the Discord">Unirme al Discord</span></a></div>
+<img class="mas" src="img/mascota.png" alt="" width="384" height="384" loading="lazy">
+</div></div></section>
+
+<section id="preguntas"><div class="wrap">
+<h2 class="ap" style="margin-bottom:44px" data-en="Frequently asked questions">Preguntas frecuentes</h2>
+<div class="faq"><details class="ap"><summary><span data-en="Windows warns me when I open it. Is it safe?">Windows me avisa al abrirlo. ¿Es seguro?</span></summary><p data-en="Windows (SmartScreen) warns about new programs without a paid signature. Only download it from this site or GitHub. The source code is published so anyone can review it.">Windows (SmartScreen) avisa con los programas nuevos que no llevan firma de pago. Descárgalo solo desde esta web o desde GitHub. El código está publicado para que cualquiera lo revise.</p></details><details class="ap"><summary><span data-en="Why does it ask for administrator rights?">¿Por qué pide permisos de administrador?</span></summary><p data-en="It needs them to create restore points and change system settings. Without them it can’t protect you before making changes.">Los necesita para crear puntos de restauración y cambiar ajustes del sistema. Sin ellos no puede protegerte antes de hacer cambios.</p></details><details class="ap"><summary><span data-en="What exactly does the restore point protect?">¿Qué protege exactamente el punto de restauración?</span></summary><p data-en="Your Windows configuration. It doesn’t recover files you delete or apps you uninstall. That’s why Nanix lets you choose what gets deleted and explains every setting.">La configuración de Windows. No recupera archivos que borres ni programas que desinstales. Por eso Nanix te deja elegir qué se borra y avisa de lo que hace cada ajuste.</p></details><details class="ap"><summary><span data-en="Does it work on Windows 10?">¿Funciona en Windows 10?</span></summary><p data-en="Yes. It’s tested on Windows 10 (22H2) and Windows 11. Some Windows 10 PCs lack WebView2, a free Microsoft component: if that’s your case, Nanix asks and installs it.">Sí. Está probado en Windows 10 (22H2) y en Windows 11. En algunos Windows 10 falta WebView2, un componente gratuito de Microsoft: si es tu caso, Nanix te pregunta y lo instala.</p></details><details class="ap"><summary><span data-en="How many FPS will I gain?">¿Cuántos FPS voy a ganar?</span></summary><p data-en="It depends on your PC, and we don’t promise a number. If it already runs well, you may notice little. You can try each setting and undo it if you’re not convinced.">Depende de tu PC, y no prometemos una cifra. Si ya va fino, puede que notes poco. Lo que sí puedes es probar cada ajuste y deshacerlo si no te convence.</p></details><details class="ap"><summary><span data-en="Does it cost anything? Does it collect my data?">¿Cuesta algo? ¿Recoge mis datos?</span></summary><p data-en="It’s free and sends us no data: it runs on your PC, with no accounts. On Windows Home and Pro, Microsoft’s telemetry can’t be turned off completely; Nanix sets it to the allowed minimum.">Es gratis y no nos envía datos: funciona en tu PC, sin cuentas. En Windows Home y Pro la telemetría de Microsoft no se puede apagar del todo; Nanix la deja en el mínimo permitido.</p></details></div>
+</div></section>
+
+<footer><div class="wrap">
+<h2 class="ap" data-en="Try it today">Pruébalo hoy</h2>
+<p class="sub ap" data-en="Open it, look at the dashboard and decide for yourself.">Ábrelo, mira el panel y decide tú.</p>
+<a class="btn sm-d baja" href="https://github.com/666Nano/Nanix/releases/latest/download/Nanix.exe" data-en="Download for Windows">Descargar para Windows</a><button class="btn sm-m env" type="button" data-en="Send it to my PC">Enviármelo al PC</button>
+<div class="pie"><div>© 2026 Nanix · v0.1</div><div><a href="https://discord.gg/hdn3SGBmka">Discord</a> · <a href="https://github.com/666Nano/Nanix">GitHub</a> · <a href="https://github.com/666Nano/Nanix/issues" data-en="Report a bug">Reportar un fallo</a> · <a href="https://github.com/666Nano/Nanix/blob/main/LICENSE" data-en="License">Licencia</a></div></div>
+</div><div class="gig" aria-hidden="true">NANIX</div></footer>
+
 <script>
-fetch('https://api.github.com/repos/666Nano/Nanix/releases').then(r=>r.ok?r.json():[]).then(l=>{let n=0;l.forEach(v=>v.assets.forEach(a=>n+=a.download_count));if(n>0)document.getElementById('desc').textContent=' · '+n.toLocaleString('es-ES')+(n===1?' descarga':' descargas')}).catch(()=>{});
+const $=i=>document.getElementById(i),raiz=document.documentElement;raiz.classList.add('js');
+const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+// ---- idioma
+const txt=[...document.querySelectorAll('[data-en]')];txt.forEach(e=>e._es=e.innerHTML);
+let lang='es',baj=0,marco=null;
+function idioma(l){lang=l;raiz.lang=l;txt.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e._es);$('idioma').textContent=l==='en'?'ES':'EN';$('idioma').setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
+ document.title=l==='en'?'Nanix · Free optimizer for Windows 10 and 11':'Nanix · Optimizador gratis para Windows 10 y 11';pintaBaj();movil();
+ try{marco&&marco.contentWindow.NX.poner(l)}catch(e){}}
+function pintaBaj(){$('desc').textContent=baj?' · '+baj.toLocaleString(lang==='en'?'en-US':'es-ES')+(lang==='en'?(baj===1?' download':' downloads'):(baj===1?' descarga':' descargas')):''}
+$('idioma').onclick=()=>{const l=lang==='en'?'es':'en';guarda('nx-l',l);idioma(l)};
+// ---- sonidos, creados aquí mismo: un toque suave y un "encendido" para la descarga
+let ac=null,mudo=lee('nx-m')==='1';
+function nota(c,s,t,f0,f1,dur,vol,ata=.006,tipo='sine'){const o=c.createOscillator(),g=c.createGain();o.type=tipo;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+dur*.6);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+ata);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(s);o.start(t);o.stop(t+dur+.02)}
+function suave(c,t,corte){const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=corte;f.connect(c.destination);return f}
+function toque(c,t){const s=suave(c,t,2400),v=.97+Math.random()*.06;nota(c,s,t,430*v,610*v,.085,.13,.005);nota(c,s,t+.004,860*v,1220*v,.05,.022,.004)}
+function encender(c,t){const s=suave(c,t,6500);nota(c,s,t,98,196,.5,.16,.16);nota(c,s,t+.02,196,392,.42,.05,.2,'triangle');
+ [[.3,493.9],[.42,740],[.42,987.8],[.56,1480]].forEach(([d,f],k)=>{nota(c,s,t+d,f,f,.95-k*.1,[.13,.1,.06,.035][k],.008);nota(c,s,t+d,f*2.003,f*2.003,.4,.016,.006)})}
+function suena(q){if(mudo)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();q(ac,ac.currentTime+.01)}catch(e){}}
+const tac=()=>suena(toque);
+const pulsa=q=>e=>{if(e.button===0&&e.target.closest&&e.target.closest(q))suena(e.target.closest('.baja,.env')?encender:toque)};
+document.addEventListener('pointerdown',pulsa('a,button,summary'));
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat&&e.target.closest('a,button,summary'))suena(e.target.closest('.baja,.env')?encender:toque)});
+const alt='<path d="M4 9v6h4l5 4V5L8 9z"/>',svg=d=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
+function altavoz(){$('sonido').innerHTML=svg(alt+(mudo?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/>'));$('sonido').setAttribute('aria-pressed',mudo)}
+$('sonido').onclick=()=>{mudo=!mudo;guarda('nx-m',mudo?'1':'0');altavoz();tac()};altavoz();
+// ---- app interactiva (solo en pantallas grandes) y capturas en el móvil
+const pant=$('pant'),grande=matchMedia('(min-width:861px)');
+const escala=()=>{if(marco)marco.style.transform='scale('+pant.clientWidth/1280+')'};
+function cargaApp(){if(marco||!grande.matches)return;marco=document.createElement('iframe');marco.title='Demo de Nanix';marco.src='app/index.html?l='+lang;
+ marco.onload=()=>{try{marco.contentDocument.addEventListener('pointerdown',pulsa('.nav,.b2,.btn,.sw,.cb,.fl,.disco,.act,#gear,#dsc,[data-lang],input'));marco.contentWindow.NX.poner(lang)}catch(e){}setTimeout(()=>marco.classList.add('ya'),500)};
+ pant.append(marco);escala()}
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){cargaApp();if(marco)o.disconnect()}},{rootMargin:'300px'}).observe(pant);
+addEventListener('resize',()=>{escala();if(grande.matches&&!marco&&scrollY<innerHeight*2)cargaApp()});
+function movil(){const v=document.querySelector('.chip.on').dataset.v;$('mimg').src='img/m-'+v+(lang==='en'?'-en':'')+'.webp'}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});movil()};
+// ---- viaje 3D: se descarga solo al acercarse
+const par=[...document.querySelectorAll('.par')];
+const cambia=(n,ok)=>{$('vel').classList.toggle('on',n>=0&&n<4);par.forEach(p=>{const s=+p.dataset.p===n;p.classList.toggle('on',s);if(s&&p.querySelector('.est'))p.querySelector('.est').classList.toggle('ok',ok)})};
+const sin=()=>raiz.classList.add('sin3d');
+try{const c=document.createElement('canvas');if(!(c.getContext('webgl2')))sin()}catch(e){sin()}
+if(!raiz.classList.contains('sin3d')){cambia(-1,false);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();import('./escena.js').then(m=>m.crear($('viaje'),$('lienzo'),cambia)).catch(x=>{console.error(x);sin()})}},{rootMargin:'1200px'}).observe($('viaje'))}
+// ---- al descargar, enseña cómo abrirlo
+document.querySelectorAll('.baja').forEach(a=>a.addEventListener('click',()=>setTimeout(()=>$('instalar').scrollIntoView({behavior:'smooth'}),1100)));
+// ---- en el móvil, mandarse el enlace al ordenador
+document.querySelectorAll('.env').forEach(b=>b.onclick=async()=>{const url='https://666nano.github.io/Nanix/';
+ if(navigator.share){try{await navigator.share({title:'Nanix',url})}catch(e){}return}
+ try{await navigator.clipboard.writeText(url);b.textContent=lang==='en'?'Link copied':'Enlace copiado'}catch(e){b.textContent='666nano.github.io/Nanix'}
+ setTimeout(()=>b.textContent=lang==='en'?b.dataset.en:b._es,2600)});
+// ---- textos que aparecen y menú activo
+const ve=new IntersectionObserver(l=>l.forEach(e=>{if(e.isIntersecting){e.target.classList.add('ve');ve.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});document.querySelectorAll('.ap').forEach(e=>ve.observe(e));
+const enl=[...document.querySelectorAll('.menu .l')];new Set(enl.map(a=>a.hash.slice(1))).forEach(i=>new IntersectionObserver(l=>enl.forEach(a=>{if(a.hash==='#'+i)a.classList.toggle('on',l[0].isIntersecting)}),{rootMargin:'-45% 0px -54% 0px'}).observe($(i)));
+idioma(new URLSearchParams(location.search).get('l')||lee('nx-l')||(/^(es|ca|gl|eu)\b/i.test(navigator.language||'es')?'es':'en'));
+fetch('https://api.github.com/repos/666Nano/Nanix/releases').then(r=>r.ok?r.json():[]).then(l=>{l.forEach(v=>v.assets.forEach(a=>baj+=a.download_count));pintaBaj()}).catch(()=>{});
 </script>
 </body>
 </html>
