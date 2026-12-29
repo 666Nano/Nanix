@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><title>Nanix · demo</title><meta name="robots" content="noindex"><meta name="viewport" content="width=1280">
+<html lang="es"><head><meta charset="utf-8"><title>Nanix · demo</title><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Exo+2:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
@@ -102,6 +102,41 @@ body.sb-off #side>svg,body.sb-off #gear.on,body.sb-off #dsc.on{filter:none!impor
 #bienv p{color:#C8C8D6;font-size:14px;line-height:1.5;margin:0 0 20px}
 #bienv .bg{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,#FF3355,#FF5C78);color:#fff;font-weight:700;font-size:15px;cursor:pointer}
 #bienv .bs{margin-top:12px;background:none;border:0;color:#8A8A9C;font-size:13px;cursor:pointer;text-decoration:underline}
+</style><style>
+/* Solo para la demo en el móvil */
+@media(max-width:700px){
+#side{display:none!important}
+html,body{min-width:0!important;width:100%!important;overflow-x:hidden!important}
+#main{padding:16px 14px 40px!important;min-width:0!important;width:100%!important;overflow-x:hidden!important}
+.view{gap:14px!important;min-width:0!important}
+.view>div{min-width:0!important;max-width:100%!important}
+.view>div:first-child{flex-wrap:wrap!important;gap:12px!important}
+.view>div:first-child>div{min-width:0;max-width:100%!important}
+.view>div:first-child>div:last-child:not(:first-child){flex-wrap:wrap!important}
+.view div[style*="display:flex;gap:20px"],.view div[style*="display:flex;gap:14px"]{flex-direction:column!important;gap:12px!important}
+.view .card{flex:none!important;width:100%!important;max-width:100%!important;min-width:0!important;padding:16px!important}
+.view .card[style*="display:flex;align-items:center;gap:20px"],.view .card[style*="display:flex;align-items:center;gap:26px"]{flex-wrap:wrap!important;gap:14px!important}
+.view .card[style*="align-items:center;gap:20px"]>div:first-child{flex:1 1 100%!important}
+#rdGrid,#pvGrid,#dbGrid,#rnGrid{grid-template-columns:1fr!important}
+.gd[style*="grid-column"]{grid-column:auto!important}
+#rdPend,#pvPend,#pgPend,#rnPend{flex-wrap:wrap!important}
+#rdPend>div:first-child,#pvPend>div:first-child,#pgPend>div:first-child,#rnPend>div:first-child{flex:1 1 100%!important}
+.fr{flex-wrap:wrap!important;row-gap:10px}
+.fr .tt{flex:1 1 150px!important;min-width:0!important}
+.fr .w.sin,.fr>div:empty{display:none!important}
+.cab,#dvLista .dw,#dvLista .dwf{display:none!important}
+#pgLista .fr>div:nth-last-child(2){display:none!important}
+#pgLista .pw,#pgLista .fr>div:last-child{width:auto!important}
+#rsLista .fe{width:auto!important}
+.view svg[preserveAspectRatio="none"]{min-height:150px}
+#v-inicio img{width:60px;height:60px}#rpCard{padding:12px!important}
+#v-red .card:has(#gbCanvas){height:300px!important;min-height:300px!important}
+#v-red div:has(>.card #rnPing){grid-template-columns:1fr 1fr!important;gap:10px!important}
+.view .stat{font-size:24px!important}
+div:has(>#pgFiltros),div:has(>div>#rsBorrar),div:has(>#rsBorrar){flex-wrap:wrap!important;gap:10px!important}#pgFiltros{flex-wrap:wrap!important}
+#rsEstado{flex-wrap:wrap!important}#rsEstado>div:nth-child(2){flex:1 1 200px!important}#rsEsp{flex:1 1 100%!important;width:100%!important}
+.view [style*="font-size:28px"]{font-size:24px!important}
+}
 </style></head><body>
 <div id="bienv"><div class="bx"><div class="lg" data-notr><b data-lang="es">Español</b><b data-lang="en">English</b></div><br><img src="mascota.png" alt=""><h2>¡Bienvenido a Nanix!</h2><p>Nanix es gratis y lo hacemos entre todos. En nuestro Discord damos soporte, recogemos sugerencias y avisamos de las novedades. Será un momento.</p><button class="bg" id="bvDiscord">Unirme al Discord</button><button class="bs" id="bvNo">Ahora no</button><div style="font-size:12px;color:#6E6E80;margin-top:14px">Podrás unirte más tarde con el icono de Discord, abajo a la izquierda.</div></div></div>
 <div id="side"><svg width="110" height="110" viewBox="0 0 230 230" style="position:absolute;top:0;right:0;z-index:-1;pointer-events:none;opacity:0.55;filter:drop-shadow(0 0 2px rgba(255,51,85,0.5))"><path d="M230 0L230 215M230 0L164 204M230 0L104 174M230 0L56 126M230 0L26 66M230 0L15 0M230 45Q224 37 216 43M216 43Q213 34 204 36M204 36Q203 27 194 26M194 26Q196 17 187 14M187 14Q193 6 185 0M230 80Q219 66 205 76M205 76Q199 60 183 65M183 65Q182 48 165 47M165 47Q170 31 154 25M154 25Q164 11 150 0M230 118Q214 98 194 112M194 112Q185 88 161 95M161 95Q160 70 135 69M135 69Q142 45 118 36M118 36Q132 16 112 0M230 158Q209 131 181 150M181 150Q170 118 137 128M137 128Q136 94 102 93M102 93Q112 60 80 49M80 49Q99 21 72 0M230 200Q204 166 168 190M168 190Q154 150 112 162M112 162Q111 119 68 118M68 118Q80 76 40 62M40 62Q64 26 30 0" fill="none" stroke="#FF5C78" stroke-opacity="0.45" stroke-width="1"/></svg><svg width="230" height="230" viewBox="0 0 230 230" style="position:absolute;bottom:0;left:0;transform:rotate(180deg);z-index:-1;pointer-events:none"><path d="M230 0L230 215M230 0L164 204M230 0L104 174M230 0L56 126M230 0L26 66M230 0L15 0M230 45Q224 37 216 43M216 43Q213 34 204 36M204 36Q203 27 194 26M194 26Q196 17 187 14M187 14Q193 6 185 0M230 80Q219 66 205 76M205 76Q199 60 183 65M183 65Q182 48 165 47M165 47Q170 31 154 25M154 25Q164 11 150 0M230 118Q214 98 194 112M194 112Q185 88 161 95M161 95Q160 70 135 69M135 69Q142 45 118 36M118 36Q132 16 112 0M230 158Q209 131 181 150M181 150Q170 118 137 128M137 128Q136 94 102 93M102 93Q112 60 80 49M80 49Q99 21 72 0M230 200Q204 166 168 190M168 190Q154 150 112 162M112 162Q111 119 68 118M68 118Q80 76 40 62M40 62Q64 26 30 0" fill="none" stroke="#FF5C78" stroke-opacity="0.45" stroke-width="1"/></svg>

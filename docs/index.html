@@ -72,6 +72,13 @@ section{padding:110px 0;position:relative}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:0 28px 14px;margin:0 -28px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:1px solid #57202f;background:none;border-radius:11px;padding:10px 16px;font-size:15px;font-weight:600;cursor:pointer}
 .chip.on{background:var(--red);border-color:var(--red)}
+.movil .marco{display:block;width:100%;padding:0;cursor:pointer;position:relative}
+.movil .marco:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(5,2,5,.88))}
+.movil .marco .btn{position:absolute;z-index:1;left:50%;bottom:26px;transform:translateX(-50%);white-space:nowrap}
+.llena{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column}.llena[hidden]{display:none}
+.lb{display:flex;align-items:center;justify-content:space-between;padding:10px 12px 10px 18px}.lb b{display:flex;align-items:center;gap:9px;font-size:16px}
+.llena .chips{margin:0;padding:4px 14px 12px;border-bottom:1px solid #3a1622;flex:none}
+.lm{flex:1;min-height:0}.lm iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
 /* viaje */
 #viaje{padding:0;height:620vh}
 .fijo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
@@ -169,7 +176,7 @@ footer .wrap{position:relative}
 <p class="lead" data-en="Cleanup, performance, privacy and network in one app. Free, with no accounts and no ads.">Limpieza, rendimiento, privacidad y red en un solo programa. Gratis, sin cuentas ni anuncios.</p>
 <div class="cta">
 <a class="btn sm-d baja" href="https://github.com/666Nano/Nanix/releases/latest/download/Nanix.exe" data-en="Download for Windows">Descargar para Windows</a><button class="btn sm-m env" type="button" data-en="Send it to my PC">Enviármelo al PC</button>
-<a class="btn ghost" href="#app" ><span class="sm-d" data-en="Try the demo">Probar la demo</span><span class="sm-m" data-en="See it inside">Verlo por dentro</span></a>
+<a class="btn ghost sm-d" href="#app" data-en="Try the demo">Probar la demo</a><button class="btn ghost sm-m abre" type="button" data-en="Try the app here">Probar la app aquí</button>
 </div>
 <div class="small"><span data-en="Version 0.1 · Windows 10 and 11">Versión 0.1 · Windows 10 y 11</span><span id="desc"></span></div>
 </div>
@@ -183,8 +190,8 @@ footer .wrap{position:relative}
 </div>
 <div class="movil">
 <div class="chips" id="chips"><button class="chip on" data-v="inicio" data-en="Home">Inicio</button><button class="chip" data-v="limpieza" data-en="Cleanup">Limpieza</button><button class="chip" data-v="rendimiento" data-en="Performance">Rendimiento</button><button class="chip" data-v="privacidad" data-en="Privacy">Privacidad</button><button class="chip" data-v="red" data-en="Network">Red</button></div>
-<div class="marco"><img id="mimg" src="img/m-inicio.webp" alt="Pantalla de Nanix" width="720" height="860"></div>
-<p class="small" style="text-align:center;margin:16px 0 0" data-en="On a computer you can try the whole app right here.">En ordenador puedes probar la app entera desde aquí.</p>
+<button class="marco abre" type="button" aria-label="Probar la app"><img id="mimg" src="img/m-inicio.webp" alt="" width="720" height="860"><span class="btn" data-en="Tap to try it">Toca para probarla</span></button>
+<p class="small" style="text-align:center;margin:16px 0 0" data-en="It’s sample data: nothing is changed.">Son datos de ejemplo: no se cambia nada.</p>
 </div>
 </div>
 </section>
@@ -234,6 +241,11 @@ footer .wrap{position:relative}
 <div class="faq"><details class="ap"><summary><span data-en="Windows warns me when I open it. Is it safe?">Windows me avisa al abrirlo. ¿Es seguro?</span></summary><p data-en="Windows (SmartScreen) warns about new programs without a paid signature. Only download it from this site or GitHub. The source code is published so anyone can review it.">Windows (SmartScreen) avisa con los programas nuevos que no llevan firma de pago. Descárgalo solo desde esta web o desde GitHub. El código está publicado para que cualquiera lo revise.</p></details><details class="ap"><summary><span data-en="Why does it ask for administrator rights?">¿Por qué pide permisos de administrador?</span></summary><p data-en="It needs them to create restore points and change system settings. Without them it can’t protect you before making changes.">Los necesita para crear puntos de restauración y cambiar ajustes del sistema. Sin ellos no puede protegerte antes de hacer cambios.</p></details><details class="ap"><summary><span data-en="What exactly does the restore point protect?">¿Qué protege exactamente el punto de restauración?</span></summary><p data-en="Your Windows configuration. It doesn’t recover files you delete or apps you uninstall. That’s why Nanix lets you choose what gets deleted and explains every setting.">La configuración de Windows. No recupera archivos que borres ni programas que desinstales. Por eso Nanix te deja elegir qué se borra y avisa de lo que hace cada ajuste.</p></details><details class="ap"><summary><span data-en="Does it work on Windows 10?">¿Funciona en Windows 10?</span></summary><p data-en="Yes. It’s tested on Windows 10 (22H2) and Windows 11. Some Windows 10 PCs lack WebView2, a free Microsoft component: if that’s your case, Nanix asks and installs it.">Sí. Está probado en Windows 10 (22H2) y en Windows 11. En algunos Windows 10 falta WebView2, un componente gratuito de Microsoft: si es tu caso, Nanix te pregunta y lo instala.</p></details><details class="ap"><summary><span data-en="How many FPS will I gain?">¿Cuántos FPS voy a ganar?</span></summary><p data-en="It depends on your PC, and we don’t promise a number. If it already runs well, you may notice little. You can try each setting and undo it if you’re not convinced.">Depende de tu PC, y no prometemos una cifra. Si ya va fino, puede que notes poco. Lo que sí puedes es probar cada ajuste y deshacerlo si no te convence.</p></details><details class="ap"><summary><span data-en="Does it cost anything? Does it collect my data?">¿Cuesta algo? ¿Recoge mis datos?</span></summary><p data-en="It’s free and sends us no data: it runs on your PC, with no accounts. On Windows Home and Pro, Microsoft’s telemetry can’t be turned off completely; Nanix sets it to the allowed minimum.">Es gratis y no nos envía datos: funciona en tu PC, sin cuentas. En Windows Home y Pro la telemetría de Microsoft no se puede apagar del todo; Nanix la deja en el mínimo permitido.</p></details></div>
 </div></section>
 
+<div class="llena" id="llena" role="dialog" aria-modal="true" aria-label="Demo de Nanix" hidden>
+<div class="lb"><b><i class="punto"></i><span data-en="Nanix demo">Demo de Nanix</span></b><button class="btn sm" id="cierra" type="button" data-en="Close">Cerrar</button></div>
+<div class="chips" id="chips2"><button class="chip on" type="button" data-v="inicio" data-en="Home">Inicio</button><button class="chip" type="button" data-v="diagnostico" data-en="Diagnostics">Diagnóstico</button><button class="chip" type="button" data-v="limpieza" data-en="Cleanup">Limpieza</button><button class="chip" type="button" data-v="programas" data-en="Startup">Inicio de Windows</button><button class="chip" type="button" data-v="drivers" data-en="Drivers">Drivers</button><button class="chip" type="button" data-v="restauracion" data-en="Restore">Restauración</button><button class="chip" type="button" data-v="rendimiento" data-en="Performance">Rendimiento</button><button class="chip" type="button" data-v="privacidad" data-en="Privacy">Privacidad</button><button class="chip" type="button" data-v="debloat" data-en="Debloat">Debloat</button><button class="chip" type="button" data-v="red" data-en="Network">Red</button></div>
+<div class="lm" id="lm"></div></div>
+
 <footer><div class="wrap">
 <h2 class="ap" data-en="Try it today">Pruébalo hoy</h2>
 <p class="sub ap" data-en="Open it, look at the dashboard and decide for yourself.">Ábrelo, mira el panel y decide tú.</p>
@@ -246,10 +258,10 @@ const $=i=>document.getElementById(i),raiz=document.documentElement;raiz.classLi
 const guarda=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},lee=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 // ---- idioma
 const txt=[...document.querySelectorAll('[data-en]')];txt.forEach(e=>e._es=e.innerHTML);
-let lang='es',baj=0,marco=null;
+let lang='es',baj=0,marco=null,chico=null;
 function idioma(l){lang=l;raiz.lang=l;txt.forEach(e=>e.innerHTML=l==='en'?e.dataset.en:e._es);$('idioma').textContent=l==='en'?'ES':'EN';$('idioma').setAttribute('aria-label',l==='en'?'Cambiar a español':'Switch to English');
  document.title=l==='en'?'Nanix · Free optimizer for Windows 10 and 11':'Nanix · Optimizador gratis para Windows 10 y 11';pintaBaj();movil();
- try{marco&&marco.contentWindow.NX.poner(l)}catch(e){}}
+ try{marco&&marco.contentWindow.NX.poner(l)}catch(e){}try{chico&&chico.contentWindow.NX.poner(l)}catch(e){}}
 function pintaBaj(){$('desc').textContent=baj?' · '+baj.toLocaleString(lang==='en'?'en-US':'es-ES')+(lang==='en'?(baj===1?' download':' downloads'):(baj===1?' descarga':' descargas')):''}
 $('idioma').onclick=()=>{const l=lang==='en'?'es':'en';guarda('nx-l',l);idioma(l)};
 // ---- sonidos, creados aquí mismo: un toque suave y un "encendido" para la descarga
@@ -276,8 +288,21 @@ function cargaApp(){if(marco||!grande.matches)return;marco=document.createElemen
  pant.append(marco);escala()}
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){cargaApp();if(marco)o.disconnect()}},{rootMargin:'300px'}).observe(pant);
 addEventListener('resize',()=>{escala();if(grande.matches&&!marco&&scrollY<innerHeight*2)cargaApp()});
-function movil(){const v=document.querySelector('.chip.on').dataset.v;$('mimg').src='img/m-'+v+(lang==='en'?'-en':'')+'.webp'}
-$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});movil()};
+function movil(){const v=document.querySelector('#chips .on').dataset.v;$('mimg').src='img/m-'+v+(lang==='en'?'-en':'')+'.webp'}
+$('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#chips .chip').forEach(x=>x.classList.toggle('on',x===b));b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});movil()};
+// ---- demo a pantalla completa en el móvil
+const TOCA='.nav,.b2,.btn,.sw,.cb,.fl,.disco,.act,#gear,#dsc,[data-lang],input';
+function ficha(v){document.querySelectorAll('#chips2 .chip').forEach(x=>{const s=x.dataset.v===v;x.classList.toggle('on',s);if(s)x.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})})}
+function pantalla(v){ficha(v);try{chico.contentWindow.irA(v);chico.contentWindow.scrollTo(0,0)}catch(e){}}
+function abre(){const v=document.querySelector('#chips .on').dataset.v;$('llena').hidden=false;raiz.style.overflow='hidden';history.pushState({nx:1},'');
+ if(!chico){chico=document.createElement('iframe');chico.title='Demo de Nanix';chico.src='app/index.html?l='+lang;chico.onload=()=>{const d=chico.contentDocument;d.addEventListener('pointerdown',pulsa(TOCA));
+   d.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>ficha(n.dataset.view)));chico.contentWindow.NX.poner(lang);setTimeout(()=>pantalla(v),150)};$('lm').append(chico)}
+ else pantalla(v);$('cierra').focus({preventScroll:true})}
+function cierra(){$('llena').hidden=true;raiz.style.overflow=''}
+document.querySelectorAll('.abre').forEach(b=>b.addEventListener('click',abre));
+$('cierra').onclick=()=>history.back();addEventListener('popstate',()=>{if(!$('llena').hidden)cierra()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('llena').hidden)history.back()});
+$('chips2').onclick=e=>{const b=e.target.closest('.chip');if(b)pantalla(b.dataset.v)};
 // ---- viaje 3D: se descarga solo al acercarse
 const par=[...document.querySelectorAll('.par')];
 const cambia=(n,ok)=>{$('vel').classList.toggle('on',n>=0&&n<4);par.forEach(p=>{const s=+p.dataset.p===n;p.classList.toggle('on',s);if(s&&p.querySelector('.est'))p.querySelector('.est').classList.toggle('ok',ok)})};
